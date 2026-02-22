@@ -1,0 +1,211 @@
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users, ArrowRight, ArrowLeft } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const services = [
+  {
+    icon: Code2,
+    title: "Low Code Development",
+    slug: "low-code",
+    subtitle: "Accelerate application development with low-code platforms",
+    description:
+      "Accelerate application development with low-code platforms for rapid deployment and scalability. OutSystems' low-code platform significantly reduces the time required to develop applications with visual tools, pre-built templates, and reusable components.",
+    highlights: [
+      "Visual drag-and-drop development",
+      "Pre-built templates & reusable components",
+      "Rapid deployment & scalability",
+      "Reduced time-to-market by up to 50%",
+    ],
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Services",
+    slug: "cloud",
+    subtitle: "Transform Your Business with the Power of the Cloud",
+    description:
+      "Across the evolving business landscape, cloud technology serves as a key enabler of agility, scalability, and efficiency. Cloud solutions empower organizations to enhance flexibility, optimize costs, and strengthen operational performance while maintaining security and reliability.",
+    highlights: [
+      "Cloud Strategy & Planning",
+      "Cloud Management & Support",
+      "Security & Data Protection",
+      "Cloud Application Development",
+      "Business Continuity & Backup",
+    ],
+  },
+  {
+    icon: AppWindow,
+    title: "Application Services",
+    slug: "application",
+    subtitle: "Custom-Built Applications for Your Business Needs",
+    description:
+      "In today's fast-paced digital world, applications are the backbone of modern business operations. Whether you're looking to enhance customer experiences, streamline operations, or gain a competitive edge, having the right applications in place is essential.",
+    highlights: [
+      "Full Customization",
+      "Scalability",
+      "Enhanced Efficiency",
+      "Custom Application Development",
+      "Application Modernization",
+    ],
+  },
+  {
+    icon: Cpu,
+    title: "Product Engineering",
+    slug: "product",
+    subtitle: "Unlock the Full Potential of Your Digital Platform",
+    description:
+      "Modern businesses need platforms that accelerate application delivery, streamline operations, and support growth. Platform services help organizations maximize the value of their development environment, enabling faster innovation, improved collaboration, and reliable performance.",
+    highlights: [
+      "Platform Health Checks",
+      "Environment Architecture",
+      "Lifecycle Management",
+      "Performance Optimization",
+      "Certified OutSystems Experts",
+    ],
+  },
+  {
+    icon: BarChart3,
+    title: "Data Analytics & AI",
+    slug: "data-ai",
+    subtitle: "Enhance Applications with Intelligent Insights",
+    description:
+      "Comprehensive analytics and AI solutions tailored for OutSystems applications. Transform raw data into meaningful insights that drive strategic business decisions and competitive advantage.",
+    highlights: [
+      "Data Strategy & Planning",
+      "Analytics & Reporting with Power BI / Tableau",
+      "AI & Intelligent Automation Integrations",
+      "Data Management & Connectivity",
+      "Accelerated Development up to 10x",
+    ],
+  },
+  {
+    icon: Users,
+    title: "IT Consulting",
+    slug: "it-consulting",
+    subtitle: "Strategic Technology Guidance for Business Growth",
+    description:
+      "IT consulting helps organizations align technology initiatives with business goals. By analyzing existing systems, processes, and workflows, IT consulting services provide actionable strategies, optimize technology investments, and support digital transformation.",
+    highlights: [
+      "Technology Strategy & Planning",
+      "Digital Transformation Advisory",
+      "Platform & Application Consulting",
+      "Process Optimization & Innovation",
+    ],
+  },
+];
+
+const ServicesPage = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="pt-32 pb-16 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Home
+            </Link>
+            <span className="block text-sm font-semibold text-primary uppercase tracking-widest mb-3">
+              What We Do
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-6">
+              We Combine Logic, Creativity &{" "}
+              <span className="gradient-text">Curiosity</span>
+            </h1>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              From consulting to implementation and support, our comprehensive suite of services ensures a seamless journey from concept to deployment and beyond.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services Detail */}
+      <section className="py-16">
+        <div className="container mx-auto px-6">
+          <div className="space-y-20">
+            {services.map((service, i) => (
+              <motion.div
+                key={service.slug}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className={`grid lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? "lg:direction-rtl" : ""}`}
+              >
+                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <service.icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
+                      {service.title}
+                    </h2>
+                  </div>
+                  <p className="text-primary font-medium mb-3">{service.subtitle}</p>
+                  <p className="text-muted-foreground leading-relaxed mb-6">{service.description}</p>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:underline"
+                  >
+                    Get Started <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+                <div className={i % 2 === 1 ? "lg:order-1" : ""}>
+                  <div className="glass rounded-xl p-8">
+                    <h3 className="font-display font-semibold text-lg text-foreground mb-5">Key Capabilities</h3>
+                    <ul className="space-y-3">
+                      {service.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-3 text-muted-foreground text-sm">
+                          <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass rounded-2xl p-12 text-center max-w-3xl mx-auto"
+          >
+            <h2 className="font-display font-bold text-3xl mb-4">Ready to Get Started?</h2>
+            <p className="text-muted-foreground mb-8">
+              Let our experts help you leverage the right technology for your business growth.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-lg font-display font-semibold text-sm hover:opacity-90 transition-opacity glow-primary"
+            >
+              Contact Us <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default ServicesPage;
