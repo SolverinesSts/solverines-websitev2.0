@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Industries", href: "#industries" },
-  { label: "OutSystems", href: "#outsystems" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/", isRoute: true },
+  { label: "Services", href: "/services", isRoute: true },
+  { label: "Industries", href: "/#industries", isRoute: false },
+  { label: "OutSystems", href: "/outsystems", isRoute: true },
+  { label: "Contact", href: "/contact", isRoute: true },
 ];
 
 const Navbar = () => {
@@ -20,6 +21,22 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const renderLink = (link: typeof navLinks[0], onClick?: () => void) => {
+    const className = "text-sm font-medium text-muted-foreground hover:text-primary transition-colors";
+    if (link.isRoute) {
+      return (
+        <Link key={link.label} to={link.href} onClick={onClick} className={className}>
+          {link.label}
+        </Link>
+      );
+    }
+    return (
+      <a key={link.label} href={link.href} onClick={onClick} className={className}>
+        {link.label}
+      </a>
+    );
+  };
+
   return (
     <motion.nav
       initial={{ y: -100 }}
@@ -29,25 +46,17 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
-        <a href="#home" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center font-display font-bold text-primary-foreground text-lg">
             S
           </div>
           <span className="font-display text-xl font-bold text-foreground tracking-tight">
             SOLVERINES
           </span>
-        </a>
+        </Link>
 
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => renderLink(link))}
         </div>
 
         <div className="hidden md:flex items-center gap-4 text-sm text-muted-foreground">
@@ -78,16 +87,7 @@ const Navbar = () => {
             className="md:hidden glass mt-2 mx-4 rounded-lg overflow-hidden"
           >
             <div className="flex flex-col p-4 gap-3">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors py-2"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => renderLink(link, () => setMobileOpen(false)))}
             </div>
           </motion.div>
         )}
