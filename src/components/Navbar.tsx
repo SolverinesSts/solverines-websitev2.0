@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
+import solverineLogo from "@/assets/solverines-logo.svg";
 
 const navLinks = [
   { label: "Home", href: "/", isRoute: true },
@@ -22,7 +23,7 @@ const Navbar = () => {
   }, []);
 
   const renderLink = (link: typeof navLinks[0], onClick?: () => void) => {
-    const className = "text-sm font-medium text-muted-foreground hover:text-primary transition-colors";
+    const className = "text-sm font-medium text-foreground/70 hover:text-primary transition-colors";
     if (link.isRoute) {
       return (
         <Link key={link.label} to={link.href} onClick={onClick} className={className}>
@@ -42,17 +43,12 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass py-3" : "py-5"
+        scrolled ? "bg-background/95 backdrop-blur-md shadow-sm border-b border-border py-3" : "bg-transparent py-5"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center font-display font-bold text-primary-foreground text-lg">
-            S
-          </div>
-          <span className="font-display text-xl font-bold text-foreground tracking-tight">
-            SOLVERINES
-          </span>
+          <img src={solverineLogo} alt="Solverines" className="h-9" />
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
@@ -84,7 +80,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass mt-2 mx-4 rounded-lg overflow-hidden"
+            className="md:hidden bg-background/95 backdrop-blur-md mt-2 mx-4 rounded-lg overflow-hidden shadow-lg border border-border"
           >
             <div className="flex flex-col p-4 gap-3">
               {navLinks.map((link) => renderLink(link, () => setMobileOpen(false)))}

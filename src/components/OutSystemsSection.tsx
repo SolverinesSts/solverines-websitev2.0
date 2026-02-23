@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Rocket, Users, DollarSign, Globe } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
+import outsystemsHero from "@/assets/outsystems-hero.jpg";
 
 const features = [
   {
@@ -70,18 +71,31 @@ const OutSystemsSection = () => {
   return (
     <section id="outsystems" className="py-24 relative">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="text-sm font-semibold text-primary uppercase tracking-widest">OutSystems</span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-3">
-            Enhance Your Low-Code{" "}
-            <span className="gradient-text">Innovation</span>
-          </h2>
-        </motion.div>
+        {/* Header with image */}
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="text-sm font-semibold text-primary uppercase tracking-widest">OutSystems</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-3 text-foreground">
+              Enhance Your Low-Code{" "}
+              <span className="gradient-text">Innovation</span>
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mt-6">
+              In today's fast-paced digital world, businesses need to innovate rapidly. OutSystems offers a revolutionary low-code platform that empowers organizations to develop, deploy, and manage applications quickly and efficiently.
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="rounded-2xl overflow-hidden shadow-xl"
+          >
+            <img src={outsystemsHero} alt="OutSystems partnership" className="w-full h-72 object-cover" />
+          </motion.div>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-20">
           {features.map((f, i) => (
@@ -91,7 +105,7 @@ const OutSystemsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="glass rounded-xl p-7 flex gap-5 hover:border-primary/30 transition-all duration-500"
+              className="bg-card rounded-xl border border-border p-7 flex gap-5 hover:shadow-lg hover:shadow-primary/5 transition-all duration-500"
             >
               <div className="flex-shrink-0">
                 <span className="font-display text-3xl font-bold text-primary/30">{f.num}</span>
@@ -109,18 +123,18 @@ const OutSystemsSection = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="glass rounded-2xl p-10"
+          className="bg-primary rounded-2xl p-10"
         >
-          <h3 className="font-display font-bold text-2xl text-center mb-10">
+          <h3 className="font-display font-bold text-2xl text-center mb-10 text-primary-foreground">
             Why Solverines for OutSystems?
           </h3>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="font-display text-4xl lg:text-5xl font-bold text-primary glow-text">
+                <div className="font-display text-4xl lg:text-5xl font-bold text-primary-foreground">
                   <AnimatedCounter target={stat.value} />
                 </div>
-                <p className="text-muted-foreground text-sm mt-2">{stat.label}</p>
+                <p className="text-primary-foreground/70 text-sm mt-2">{stat.label}</p>
               </div>
             ))}
           </div>

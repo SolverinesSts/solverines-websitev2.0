@@ -3,6 +3,12 @@ import { Link } from "react-router-dom";
 import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users, ArrowRight, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import servicesLowcode from "@/assets/services-lowcode.jpg";
+import servicesCloud from "@/assets/services-cloud.jpg";
+import servicesApps from "@/assets/services-apps.jpg";
+import servicesProduct from "@/assets/services-product.jpg";
+import servicesAnalytics from "@/assets/services-analytics.jpg";
+import servicesConsulting from "@/assets/services-consulting.jpg";
 
 const services = [
   {
@@ -18,6 +24,7 @@ const services = [
       "Rapid deployment & scalability",
       "Reduced time-to-market by up to 50%",
     ],
+    image: servicesLowcode,
   },
   {
     icon: Cloud,
@@ -25,7 +32,7 @@ const services = [
     slug: "cloud",
     subtitle: "Transform Your Business with the Power of the Cloud",
     description:
-      "Across the evolving business landscape, cloud technology serves as a key enabler of agility, scalability, and efficiency. Cloud solutions empower organizations to enhance flexibility, optimize costs, and strengthen operational performance while maintaining security and reliability.",
+      "Across the evolving business landscape, cloud technology serves as a key enabler of agility, scalability, and efficiency. Cloud solutions empower organizations to enhance flexibility, optimize costs, and strengthen operational performance.",
     highlights: [
       "Cloud Strategy & Planning",
       "Cloud Management & Support",
@@ -33,6 +40,7 @@ const services = [
       "Cloud Application Development",
       "Business Continuity & Backup",
     ],
+    image: servicesCloud,
   },
   {
     icon: AppWindow,
@@ -40,7 +48,7 @@ const services = [
     slug: "application",
     subtitle: "Custom-Built Applications for Your Business Needs",
     description:
-      "In today's fast-paced digital world, applications are the backbone of modern business operations. Whether you're looking to enhance customer experiences, streamline operations, or gain a competitive edge, having the right applications in place is essential.",
+      "In today's fast-paced digital world, applications are the backbone of modern business operations. Whether you're looking to enhance customer experiences, streamline operations, or gain a competitive edge.",
     highlights: [
       "Full Customization",
       "Scalability",
@@ -48,6 +56,7 @@ const services = [
       "Custom Application Development",
       "Application Modernization",
     ],
+    image: servicesApps,
   },
   {
     icon: Cpu,
@@ -55,7 +64,7 @@ const services = [
     slug: "product",
     subtitle: "Unlock the Full Potential of Your Digital Platform",
     description:
-      "Modern businesses need platforms that accelerate application delivery, streamline operations, and support growth. Platform services help organizations maximize the value of their development environment, enabling faster innovation, improved collaboration, and reliable performance.",
+      "Modern businesses need platforms that accelerate application delivery, streamline operations, and support growth. Platform services help organizations maximize the value of their development environment.",
     highlights: [
       "Platform Health Checks",
       "Environment Architecture",
@@ -63,6 +72,7 @@ const services = [
       "Performance Optimization",
       "Certified OutSystems Experts",
     ],
+    image: servicesProduct,
   },
   {
     icon: BarChart3,
@@ -70,7 +80,7 @@ const services = [
     slug: "data-ai",
     subtitle: "Enhance Applications with Intelligent Insights",
     description:
-      "Comprehensive analytics and AI solutions tailored for OutSystems applications. Transform raw data into meaningful insights that drive strategic business decisions and competitive advantage.",
+      "Comprehensive analytics and AI solutions tailored for OutSystems applications. Transform raw data into meaningful insights that drive strategic business decisions.",
     highlights: [
       "Data Strategy & Planning",
       "Analytics & Reporting with Power BI / Tableau",
@@ -78,6 +88,7 @@ const services = [
       "Data Management & Connectivity",
       "Accelerated Development up to 10x",
     ],
+    image: servicesAnalytics,
   },
   {
     icon: Users,
@@ -85,13 +96,14 @@ const services = [
     slug: "it-consulting",
     subtitle: "Strategic Technology Guidance for Business Growth",
     description:
-      "IT consulting helps organizations align technology initiatives with business goals. By analyzing existing systems, processes, and workflows, IT consulting services provide actionable strategies, optimize technology investments, and support digital transformation.",
+      "IT consulting helps organizations align technology initiatives with business goals. By analyzing existing systems, processes, and workflows, IT consulting services provide actionable strategies.",
     highlights: [
       "Technology Strategy & Planning",
       "Digital Transformation Advisory",
       "Platform & Application Consulting",
       "Process Optimization & Innovation",
     ],
+    image: servicesConsulting,
   },
 ];
 
@@ -119,7 +131,7 @@ const ServicesPage = () => {
             <span className="block text-sm font-semibold text-primary uppercase tracking-widest mb-3">
               What We Do
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-6 text-foreground">
               We Combine Logic, Creativity &{" "}
               <span className="gradient-text">Curiosity</span>
             </h1>
@@ -141,7 +153,7 @@ const ServicesPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className={`grid lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? "lg:direction-rtl" : ""}`}
+                className="grid lg:grid-cols-2 gap-10 items-center"
               >
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                   <div className="flex items-center gap-3 mb-4">
@@ -154,6 +166,14 @@ const ServicesPage = () => {
                   </div>
                   <p className="text-primary font-medium mb-3">{service.subtitle}</p>
                   <p className="text-muted-foreground leading-relaxed mb-6">{service.description}</p>
+                  <ul className="space-y-2 mb-6">
+                    {service.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-3 text-muted-foreground text-sm">
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
                   <Link
                     to="/contact"
                     className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:underline"
@@ -162,16 +182,12 @@ const ServicesPage = () => {
                   </Link>
                 </div>
                 <div className={i % 2 === 1 ? "lg:order-1" : ""}>
-                  <div className="glass rounded-xl p-8">
-                    <h3 className="font-display font-semibold text-lg text-foreground mb-5">Key Capabilities</h3>
-                    <ul className="space-y-3">
-                      {service.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-3 text-muted-foreground text-sm">
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="rounded-xl overflow-hidden shadow-lg">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-72 object-cover"
+                    />
                   </div>
                 </div>
               </motion.div>
@@ -187,15 +203,15 @@ const ServicesPage = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="glass rounded-2xl p-12 text-center max-w-3xl mx-auto"
+            className="bg-primary rounded-2xl p-12 text-center max-w-3xl mx-auto"
           >
-            <h2 className="font-display font-bold text-3xl mb-4">Ready to Get Started?</h2>
-            <p className="text-muted-foreground mb-8">
+            <h2 className="font-display font-bold text-3xl mb-4 text-primary-foreground">Ready to Get Started?</h2>
+            <p className="text-primary-foreground/70 mb-8">
               Let our experts help you leverage the right technology for your business growth.
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-lg font-display font-semibold text-sm hover:opacity-90 transition-opacity glow-primary"
+              className="inline-flex items-center gap-2 bg-primary-foreground text-primary px-8 py-4 rounded-lg font-display font-semibold text-sm hover:opacity-90 transition-opacity"
             >
               Contact Us <ArrowRight className="w-4 h-4" />
             </Link>
