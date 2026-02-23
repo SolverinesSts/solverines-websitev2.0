@@ -1,17 +1,13 @@
 import { Phone, Mail, MapPin } from "lucide-react";
+import solverineLogo from "@/assets/solverines-logo.svg";
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border py-12">
+    <footer className="border-t border-border py-12 bg-card">
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-10">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-display font-bold text-primary-foreground text-sm">
-                S
-              </div>
-              <span className="font-display text-lg font-bold text-foreground">SOLVERINES</span>
-            </div>
+            <img src={solverineLogo} alt="Solverines" className="h-8 mb-4" />
             <p className="text-muted-foreground text-sm leading-relaxed">
               Strategic OutSystems Partner with a decade of low-code expertise, driving digital transformation worldwide.
             </p>
