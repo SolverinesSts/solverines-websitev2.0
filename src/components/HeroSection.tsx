@@ -13,17 +13,17 @@ const slides = [
   {
     image: banner1,
     badge: "Strategic OutSystems Partner",
-    title: ["Accelerate ", "Digital Transformation", " Through Low-Code"],
+    title: ["Specialist in ", "OutSystems", " Low-Code Platform"],
     description:
-      "With a decade of low-code expertise, we leverage our strategic partnership with OutSystems to deliver innovative, efficient solutions that drive rapid digital transformation.",
-    cta: { label: "Explore Services", href: "#services" },
+      "As a certified OutSystems partner, we bring a decade of expertise to deliver enterprise-grade applications with unmatched speed, scalability, and innovation.",
+    cta: { label: "Explore OutSystems", href: "/outsystems" },
   },
   {
     image: banner2,
     badge: "Low-Code Experts",
     title: ["Build ", "Enterprise Apps", " 10x Faster"],
     description:
-      "Our certified OutSystems developers deliver high-performance applications with speed and precision, reducing time-to-market by up to 70%.",
+      "Our certified developers deliver high-performance applications with speed and precision, reducing time-to-market by up to 70%.",
     cta: { label: "Our Services", href: "#services" },
   },
   {
@@ -37,7 +37,7 @@ const slides = [
   {
     image: banner4,
     badge: "IT Consulting",
-    title: ["Data-Driven ", "Consulting", " & Analytics"],
+    title: ["Empowering Decisions with ", "Analytics", " & Insights"],
     description:
       "Transform raw data into actionable insights. Our consulting and analytics services empower smarter decisions and sustainable growth.",
     cta: { label: "Get Started", href: "#contact" },
