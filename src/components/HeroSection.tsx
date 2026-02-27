@@ -12,34 +12,34 @@ import banner4 from "@/assets/banner-4.jpg";
 const slides = [
   {
     image: banner1,
-    badge: "Strategic OutSystems Partner",
-    title: ["Specialist in ", "OutSystems", " Low-Code Platform"],
+    badge: "OutSystems Specialists",
+    title: ["Specialists In ", "OutSystems", " Solutions"],
     description:
-      "As a certified OutSystems partner, we bring a decade of expertise to deliver enterprise-grade applications with unmatched speed, scalability, and innovation.",
+      "Delivering high-performance, scalable enterprise applications powered by our deep expertise in the OutSystems platform.",
     cta: { label: "Explore OutSystems", href: "/outsystems" },
   },
   {
     image: banner2,
-    badge: "Low-Code Experts",
-    title: ["Build ", "Enterprise Apps", " 10x Faster"],
+    badge: "Agentic AI",
+    title: ["Engineering the Future with ", "Agentic AI", ""],
     description:
-      "Our certified developers deliver high-performance applications with speed and precision, reducing time-to-market by up to 70%.",
+      "Designing and building intelligent, autonomous AI applications that accelerate business decision-making and operational efficiency.",
     cta: { label: "Our Services", href: "#services" },
   },
   {
     image: banner3,
-    badge: "Cloud Solutions",
-    title: ["Seamless ", "Cloud Migration", " & Modernization"],
+    badge: "Low-Code Excellence",
+    title: ["12+ Years of ", "Low-Code", " Excellence"],
     description:
-      "Modernize your legacy systems and migrate to the cloud with confidence. We ensure zero downtime and maximum ROI on your cloud investments.",
+      "A decade of proven expertise in delivering rapid, scalable, and mission-critical applications using modern low-code platforms.",
     cta: { label: "Learn More", href: "#services" },
   },
   {
     image: banner4,
-    badge: "IT Consulting",
-    title: ["Empowering Decisions with ", "Analytics", " & Insights"],
+    badge: "Global Partner",
+    title: ["Strategic Global Partner of ", "OutSystems", ""],
     description:
-      "Transform raw data into actionable insights. Our consulting and analytics services empower smarter decisions and sustainable growth.",
+      "Trusted by enterprises worldwide to deliver innovation through a strong and recognized partnership with OutSystems.",
     cta: { label: "Get Started", href: "#contact" },
   },
 ];
