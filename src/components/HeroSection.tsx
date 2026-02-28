@@ -44,7 +44,7 @@ const slides = [
   },
 ];
 
-const trustedLogos = ["Heineken", "Bosch", "Western Union", "Syngenta", "Oracle"];
+
 
 const HeroSection = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
@@ -170,24 +170,6 @@ const HeroSection = () => {
         ))}
       </div>
 
-      {/* Trusted by */}
-      <div className="absolute bottom-6 left-0 right-0 z-20">
-        <div className="container mx-auto px-6">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">
-            Trusted by leading enterprises
-          </p>
-          <div className="flex flex-wrap items-center gap-8">
-            {trustedLogos.map((name) => (
-              <span
-                key={name}
-                className="text-muted-foreground/50 font-display font-bold text-lg tracking-wide"
-              >
-                {name}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 };
