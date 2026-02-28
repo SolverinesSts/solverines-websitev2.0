@@ -1,5 +1,5 @@
 import { Phone, Mail, MapPin } from "lucide-react";
-import solverineLogo from "@/assets/solverines-logo.svg";
+import solverineLogo from "@/assets/solverines-logo.png";
 
 const Footer = () => {
   return (
