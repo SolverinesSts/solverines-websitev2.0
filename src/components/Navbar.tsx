@@ -103,10 +103,9 @@ const Navbar = () => {
             href="https://www.linkedin.com/company/solverines-technology-solution-private-limited/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-primary-foreground transition-colors"
+            className="flex items-center hover:text-primary-foreground transition-colors"
           >
-            <Linkedin className="w-3 h-3" />
-            LinkedIn
+            <Linkedin className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>
