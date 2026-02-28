@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, Mail, ChevronRight } from "lucide-react";
+import { Menu, X, Phone, Mail, ChevronRight, Linkedin } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import solverineLogo from "@/assets/solverines-logo.png";
 
@@ -98,6 +98,15 @@ const Navbar = () => {
           >
             <Mail className="w-3 h-3" />
             info@solverines.com
+          </a>
+          <a
+            href="https://www.linkedin.com/company/solverines-technology-solution-private-limited/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 hover:text-primary-foreground transition-colors"
+          >
+            <Linkedin className="w-3 h-3" />
+            LinkedIn
           </a>
         </div>
       </div>
