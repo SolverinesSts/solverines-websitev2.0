@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, Mail, ChevronRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import solverineLogo from "@/assets/solverines-logo.svg";
+import solverineLogo from "@/assets/solverines-logo.png";
 
 const navLinks = [
   { label: "Home", href: "/", isRoute: true },
