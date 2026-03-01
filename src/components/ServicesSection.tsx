@@ -2,7 +2,10 @@ import { motion } from "framer-motion";
 import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users } from "lucide-react";
 import servicesLowcode from "@/assets/services-lowcode.jpg";
 import servicesCloud from "@/assets/services-cloud.jpg";
+import servicesApps from "@/assets/services-apps.jpg";
+import servicesProduct from "@/assets/services-product.jpg";
 import servicesAnalytics from "@/assets/services-analytics.jpg";
+import servicesConsulting from "@/assets/services-consulting.jpg";
 
 const services = [
   {
@@ -21,13 +24,13 @@ const services = [
     icon: AppWindow,
     title: "Application Services",
     description: "Robust application services designed to deliver digital transformation at enterprise scale.",
-    image: null,
+    image: servicesApps,
   },
   {
     icon: Cpu,
     title: "Product Engineering",
     description: "Innovate, develop, and deliver high-quality products to stay competitive in today's market.",
-    image: null,
+    image: servicesProduct,
   },
   {
     icon: BarChart3,
@@ -39,7 +42,7 @@ const services = [
     icon: Users,
     title: "IT Consulting",
     description: "Expert advice to leverage technology for business growth and digital transformation.",
-    image: null,
+    image: servicesConsulting,
   },
 ];
 
