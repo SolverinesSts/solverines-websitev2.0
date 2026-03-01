@@ -6,10 +6,11 @@ import solverineLogo from "@/assets/solverines-logo.png";
 
 const navLinks = [
   { label: "Home", href: "/", isRoute: true },
+  { label: "OutSystems", href: "/outsystems", isRoute: true },
   { label: "Services", href: "/services", isRoute: true },
   { label: "Industries", href: "/#industries", isRoute: false },
-  { label: "OutSystems", href: "/outsystems", isRoute: true },
-  { label: "Contact", href: "/contact", isRoute: true },
+  { label: "About", href: "/about", isRoute: true },
+  { label: "Careers", href: "/careers", isRoute: true },
 ];
 
 const Navbar = () => {
@@ -141,7 +142,7 @@ const Navbar = () => {
               to="/contact"
               className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity shadow-md shadow-primary/20"
             >
-              Get a Quote
+              Contact Us
               <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -211,7 +212,7 @@ const Navbar = () => {
                     to="/contact"
                     className="flex items-center justify-center gap-1.5 bg-primary text-primary-foreground text-sm font-semibold px-5 py-3 rounded-lg shadow-md shadow-primary/20"
                   >
-                    Get a Quote
+                    Contact Us
                     <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
                   <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground">
