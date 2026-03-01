@@ -7,6 +7,8 @@ import Index from "./pages/Index";
 import ServicesPage from "./pages/Services";
 import OutSystemsPage from "./pages/OutSystems";
 import ContactPage from "./pages/Contact";
+import AboutPage from "./pages/About";
+import CareersPage from "./pages/Careers";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +24,8 @@ const App = () => (
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/outsystems" element={<OutSystemsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
