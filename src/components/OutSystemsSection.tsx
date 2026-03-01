@@ -31,10 +31,10 @@ const features = [
 ];
 
 const stats = [
-  { label: "OutSystems Experts", value: 50 },
-  { label: "Projects Delivered", value: 200 },
-  { label: "Certifications", value: 100 },
-  { label: "Years Of Experience", value: 10 },
+  { label: "OutSystems Experts", value: 75 },
+  { label: "Projects Delivered", value: 120 },
+  { label: "Certifications", value: 200 },
+  { label: "Years Of OutSystems Experience", value: 12 },
 ];
 
 function AnimatedCounter({ target }: { target: number }) {
