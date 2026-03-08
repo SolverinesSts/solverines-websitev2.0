@@ -181,7 +181,7 @@ const IndustriesPage = () => {
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
               Domain-Driven Solutions for{" "}
-              <span className="gradient-text">Every Industry</span>
+              <span className="gradient-textt">Every Industry</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
               We bring deep industry knowledge and cutting-edge technology to deliver
@@ -220,7 +220,7 @@ const IndustriesPage = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Explore Our <span className="text-primary">Industry Expertise</span>
+              Explore Our <span className=gradient-texty">Industry Expertise</span>
             </h2>
             <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
               Select an industry to discover how we solve its unique challenges.
