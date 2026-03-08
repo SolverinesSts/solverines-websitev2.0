@@ -102,8 +102,8 @@ const HeroSection = () => {
               <motion.img
                 src={slide.image}
                 alt=""
-                initial={{ scale: 1.08 }}
-                animate={{ scale: i === selectedIndex ? 1 : 1.08 }}
+                initial={{ scale: 1.15 }}
+                animate={{ scale: i === selectedIndex ? 1.02 : 1.15 }}
                 transition={{ duration: 6, ease: "linear" }}
                 className="absolute inset-0 w-full h-full object-cover"
               />
