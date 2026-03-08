@@ -362,7 +362,7 @@ const CaseStudiesPage = () => {
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
               Solutions That Drive{" "}
-              <span className="text-primary">Real Impact</span>
+              <span className="gradient-text">Real Impact</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
               Explore how Solverines has delivered transformative digital solutions across Automotive, Logistics, Security Services, and Manufacturing industries.
