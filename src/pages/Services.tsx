@@ -108,7 +108,47 @@ const services = [
   },
 ];
 
+const engagementModels = [
+  {
+    icon: Layers,
+    title: "Project-Based",
+    tagline: "Defined Scope. Predictable Outcomes.",
+    description: "Fixed-scope engagements with defined deliverables, timelines, and budgets — ideal for well-defined projects with clear requirements. We take full ownership from discovery to deployment.",
+    features: ["Fixed scope & budget", "Defined milestones", "End-to-end delivery", "Risk-free engagement"],
+    bestFor: "Well-defined projects with clear requirements and timelines.",
+    color: "primary" as const,
+  },
+  {
+    icon: UserCheck,
+    title: "Dedicated Team",
+    tagline: "Your Team. Our Talent.",
+    description: "A dedicated team of developers, architects, and QA professionals working exclusively on your project as an extension of your in-house team. Scale up or down as needed.",
+    features: ["Full-time resources", "Seamless collaboration", "Scalable team size", "Knowledge retention"],
+    bestFor: "Long-term projects needing consistent, skilled resources.",
+    color: "teal" as const,
+  },
+  {
+    icon: Clock,
+    title: "Time & Material",
+    tagline: "Agile Flexibility. Transparent Billing.",
+    description: "Pay for the actual time and resources used — perfect for evolving projects where requirements may change or expand. Full transparency with detailed time tracking and reporting.",
+    features: ["Flexible scope", "Transparent billing", "Agile adaptability", "Quick ramp-up"],
+    bestFor: "Agile projects with evolving or unclear requirements.",
+    color: "amber" as const,
+  },
+  {
+    icon: Handshake,
+    title: "Managed Services",
+    tagline: "Always On. Always Optimizing.",
+    description: "Ongoing support, maintenance, and optimization of your applications and platforms. We ensure peak performance, security updates, and continuous improvement with SLA-backed delivery.",
+    features: ["24/7 support", "Proactive monitoring", "Continuous optimization", "SLA-backed delivery"],
+    bestFor: "Post-launch support, maintenance, and platform operations.",
+    color: "accent" as const,
+  },
+];
+
 const ServicesPage = () => {
+  const [activeModel, setActiveModel] = useState(0);
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
