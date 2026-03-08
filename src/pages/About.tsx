@@ -19,10 +19,12 @@ import {
   Rocket,
   Building2,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AgenticSolutionsSection from "@/components/AgenticSolutionsSection";
+import heroBanner from "@/assets/banner-2.jpg";
 
 const milestones = [
   { year: "2014", title: "Founded", description: "Solverines was established in Chennai, India, with a mission to simplify enterprise technology and help organizations accelerate digital transformation through modern application development." },
