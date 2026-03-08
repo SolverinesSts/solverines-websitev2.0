@@ -356,7 +356,7 @@ const IndustriesPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Why Industries <span classNagrmeme="gradient-textst Us</span>
+              Why Industries <span className="gradient-text">Trust Us</span>
             </h2>
           </motion.div>
 
