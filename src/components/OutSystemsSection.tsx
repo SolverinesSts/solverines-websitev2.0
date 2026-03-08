@@ -48,7 +48,7 @@ const features = [
 
 const stats = [
   { label: "OutSystems Experts", value: 75, suffix: "+" },
-  { label: "Projects Delivered", value: 27, suffix: "+" },
+  { label: "Projects Delivered", value: 120, suffix: "+" },
   { label: "Certifications", value: 187, suffix: "" },
   { label: "Years Experience", value: 12, suffix: "+" },
 ];
