@@ -15,6 +15,7 @@ const Index = () => {
       <HeroSection />
       <ServicesSection />
       <AgenticAISection />
+      <AgenticSolutionsSection />
       <IndustriesSection />
       <OutSystemsSection />
       <ContactSection />
