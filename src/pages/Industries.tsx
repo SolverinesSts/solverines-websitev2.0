@@ -220,7 +220,7 @@ const IndustriesPage = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Explore Our <span className="gradient-text">Industry Expertise</span>
+              Explore Our <span className="gradient-textIndustry Expertise</span>
             </h2>
             <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
               Select an industry to discover how we solve its unique challenges.
@@ -356,7 +356,7 @@ const IndustriesPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Why Industries <span classNagradient-textextry">Trust Us</span>
+              Why Industries <span classNagrme="gradient-textTrust Us</span>
             </h2>
           </motion.div>
 
