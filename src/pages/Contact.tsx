@@ -74,9 +74,9 @@ const ContactPage = () => {
 
               <div className="rounded-xl overflow-hidden border border-border">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.0!2d80.2!3d13.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDAyJzI0LjAiTiA4MMKwMTMnMTIuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.585!2d80.2085938!3d13.0102848!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525de467ff8df9%3A0xeb8488ebaf8aeb26!2sSolverines%20Technology%20Solutions%20-%20Certified%20OutSystems%20Partner!5e0!3m2!1sen!2sin!4v1709900000000"
                   width="100%"
-                  height="200"
+                  height="280"
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
