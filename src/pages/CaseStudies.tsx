@@ -432,6 +432,7 @@ const CaseStudiesPage = () => {
         </div>
       </section>
 
+      <AgenticSolutionsSection />
       <Footer />
     </div>
   );
