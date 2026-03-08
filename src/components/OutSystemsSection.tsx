@@ -38,22 +38,22 @@ const stats = [
 ];
 
 const certifications = [
-  { name: "Tech Lead", count: 8, color: "from-violet-500 to-purple-600" },
-  { name: "Associate Developer (O11)", count: 22, color: "from-blue-500 to-cyan-500" },
-  { name: "Associate Developer (ODC)", count: 25, color: "from-sky-500 to-blue-500" },
-  { name: "Mobile Developer Specialist", count: 30, color: "from-emerald-500 to-teal-500" },
-  { name: "Front-end Developer Specialist", count: 18, color: "from-amber-500 to-orange-500" },
-  { name: "Architecture Specialist (O11)", count: 15, color: "from-rose-500 to-pink-500" },
-  { name: "Security Specialist", count: 15, color: "from-red-500 to-rose-500" },
-  { name: "Web Developer Specialist (O11)", count: 12, color: "from-indigo-500 to-violet-500" },
-  { name: "Web Developer Specialist (ODC)", count: 12, color: "from-teal-500 to-emerald-500" },
-  { name: "Expert Developer (O11)", count: 10, color: "from-fuchsia-500 to-purple-500" },
-  { name: "Architecture Specialist (ODC)", count: 6, color: "from-cyan-500 to-blue-500" },
-  { name: "Expert Developer (ODC)", count: 5, color: "from-orange-500 to-red-500" },
-  { name: "Agentic AI Specialist", count: 4, color: "from-purple-500 to-indigo-500" },
-  { name: "Platform Ops", count: 1, color: "from-slate-500 to-gray-600" },
-  { name: "DevOps", count: 2, color: "from-green-500 to-emerald-500" },
-  { name: "Traditional Web Developer", count: 2, color: "from-yellow-500 to-amber-500" },
+  { name: "Mobile Developer Specialist", count: 30, badge: "/badges/mobile-specialist.svg" },
+  { name: "Associate Developer (ODC)", count: 25, badge: "/badges/associate-dev-odc.svg" },
+  { name: "Associate Developer (O11)", count: 22, badge: "/badges/associate-dev-o11.svg" },
+  { name: "Front-end Developer Specialist", count: 18, badge: "/badges/frontend-specialist.svg" },
+  { name: "Architecture Specialist (O11)", count: 15, badge: "/badges/architecture-o11.svg" },
+  { name: "Security Specialist", count: 15, badge: "/badges/security-specialist.svg" },
+  { name: "Web Developer Specialist (O11)", count: 12, badge: "/badges/web-dev-o11.svg" },
+  { name: "Web Developer Specialist (ODC)", count: 12, badge: "/badges/web-dev-odc.svg" },
+  { name: "Expert Developer (O11)", count: 10, badge: "/badges/expert-dev-o11.svg" },
+  { name: "Tech Lead", count: 8, badge: "/badges/tech-lead.svg" },
+  { name: "Architecture Specialist (ODC)", count: 6, badge: "/badges/architecture-odc.svg" },
+  { name: "Expert Developer (ODC)", count: 5, badge: "/badges/expert-dev-odc.svg" },
+  { name: "Agentic AI Specialist", count: 4, badge: "/badges/agentic-ai.svg" },
+  { name: "DevOps", count: 2, badge: "/badges/devops.svg" },
+  { name: "Traditional Web Developer", count: 2, badge: "/badges/traditional-web.svg" },
+  { name: "Platform Ops", count: 1, badge: "/badges/platform-ops.svg" },
 ];
 
 function AnimatedCounter({ target }: { target: number }) {
