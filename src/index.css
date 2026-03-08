@@ -117,7 +117,27 @@
     background-clip: text;
   }
 
+  .gradient-text-warm {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--teal)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
   .gradient-border {
     border-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))) 1;
+  }
+
+  .gradient-surface {
+    background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--primary-muted)));
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 30px -5px hsl(var(--teal) / 0.25),
+                0 0 60px -10px hsl(var(--teal) / 0.1);
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 20px -5px hsl(var(--amber) / 0.3);
   }
 }
