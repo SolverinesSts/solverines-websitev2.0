@@ -141,14 +141,22 @@ const Navbar = () => {
                 <div className="hidden lg:flex items-center">
                   <Link
                     to="/contact"
-                    className={`group inline-flex items-center gap-2 text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-px ${
+                    className={`group relative inline-flex items-center gap-2 text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-px ${
                       isOverDarkHero
-                        ? "bg-white text-foreground hover:shadow-xl hover:shadow-white/20"
+                        ? "bg-transparent text-white border-0 hover:shadow-xl hover:shadow-white/10"
                         : "bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25"
                     }`}
+                    style={isOverDarkHero ? {
+                      background: 'linear-gradient(var(--background), var(--background)) padding-box, linear-gradient(135deg, hsl(282 57% 60%), hsl(174 60% 50%), hsl(282 45% 55%)) border-box',
+                      backgroundColor: 'transparent',
+                      border: '1.5px solid transparent',
+                      backgroundOrigin: 'border-box',
+                      backgroundClip: 'padding-box, border-box',
+                    } : undefined}
                   >
-                    Contact Us
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    {isOverDarkHero && <span className="absolute inset-0 rounded-xl bg-white/[0.05]" />}
+                    <span className="relative">Contact Us</span>
+                    <ArrowRight className="relative w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
 
