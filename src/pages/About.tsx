@@ -170,7 +170,7 @@ const AboutPage = () => {
           >
             <div className="text-center mb-14">
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-                The Solverines <span classNgradient-textxtxtxtxty">Story</span>
+                The Solverines <span className="gradient-text">Story</span>
               </h2>
             </div>
 
