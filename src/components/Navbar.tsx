@@ -143,12 +143,22 @@ const Navbar = () => {
                     to="/contact"
                     className={`group inline-flex items-center gap-2 text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-px ${
                       isOverDarkHero
-                        ? "bg-white text-foreground hover:shadow-xl hover:shadow-white/20"
+                        ? "bg-transparent border border-transparent text-white hover:shadow-xl hover:shadow-white/20"
                         : "bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25"
                     }`}
+                    style={isOverDarkHero ? {
+                      borderImage: "linear-gradient(135deg, rgba(168,85,247,0.8), rgba(236,72,153,0.8), rgba(168,85,247,0.8)) 1",
+                      borderWidth: "1.5px",
+                      borderStyle: "solid",
+                      borderRadius: "0.75rem",
+                    } : undefined}
                   >
-                    Contact Us
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    {isOverDarkHero ? (
+                      <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 bg-clip-text text-transparent">Contact Us</span>
+                    ) : (
+                      "Contact Us"
+                    )}
+                    <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 ${isOverDarkHero ? "text-purple-300" : ""}`} />
                   </Link>
                 </div>
 
