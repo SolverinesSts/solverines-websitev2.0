@@ -377,7 +377,7 @@ const CaseStudiesPage = () => {
             className="mt-12 flex flex-wrap gap-8"
           >
             {[
-              { value: "18+", label: "Projects Delivered" },
+              { value: "120+", label: "Projects Delivered" },
               { value: "5+", label: "Industries Served" },
               { value: "100%", label: "Client Satisfaction" },
             ].map((stat) => (
