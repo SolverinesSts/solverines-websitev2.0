@@ -186,54 +186,8 @@ const OutSystemsSection = () => {
           </div>
         </motion.div>
 
-        {/* Certifications Breakdown */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-16"
-        >
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border border-primary/20">
-              <Award className="w-4 h-4" />
-              187 Certifications
-            </div>
-            <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
-              Certified Expertise Across the{" "}
-              <span className="gradient-text">OutSystems Platform</span>
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-            {certifications.map((cert, i) => (
-              <motion.div
-                key={cert.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.03 }}
-                className="group relative bg-card border border-border rounded-2xl p-5 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-400 text-center overflow-hidden"
-              >
-                {/* Badge image */}
-                <div className="w-16 h-16 mx-auto mb-3 relative">
-                  <img
-                    src={cert.badge}
-                    alt={cert.name}
-                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
-                  />
-                </div>
-
-                {/* Count */}
-                <div className="font-display text-2xl font-bold text-foreground mb-1">
-                  {cert.count}
-                </div>
-
-                {/* Name */}
-                <p className="text-xs text-muted-foreground leading-snug font-medium">{cert.name}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+        {/* Certifications Showcase */}
+        <CertificationsCarousel />
       </div>
     </section>
   );
