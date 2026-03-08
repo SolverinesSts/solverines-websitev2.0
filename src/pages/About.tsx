@@ -1,14 +1,56 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Target, Eye, Users, Award } from "lucide-react";
+import {
+  Target,
+  Eye,
+  Users,
+  Award,
+  MapPin,
+  Calendar,
+  ChevronRight,
+  Zap,
+  Shield,
+  Heart,
+  Lightbulb,
+  Globe,
+  Code2,
+  Brain,
+  Cloud,
+  Rocket,
+  Building2,
+  CheckCircle2,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AgenticSolutionsSection from "@/components/AgenticSolutionsSection";
 
-const values = [
-  { icon: Target, title: "Mission", description: "To empower businesses with cutting-edge technology solutions that drive digital transformation and sustainable growth." },
-  { icon: Eye, title: "Vision", description: "To be the most trusted technology partner for enterprises seeking innovation, efficiency, and digital excellence." },
-  { icon: Users, title: "Our People", description: "A team of 75+ passionate technologists, consultants, and innovators dedicated to solving complex business challenges." },
-  { icon: Award, title: "Excellence", description: "200+ certifications and 120+ projects delivered with a commitment to quality and client satisfaction." },
+const milestones = [
+  { year: "2013", title: "Founded", description: "Solverines established in Chennai with a vision to simplify enterprise technology." },
+  { year: "2015", title: "OutSystems Partnership", description: "Became an official OutSystems partner, specializing in low-code enterprise solutions." },
+  { year: "2018", title: "50+ Projects", description: "Crossed 50 delivered projects across Automotive, Logistics, and Financial Services." },
+  { year: "2020", title: "Silver Partner", description: "Achieved OutSystems Silver Partner status with 100+ platform certifications." },
+  { year: "2023", title: "Agentic AI Launch", description: "Expanded into Agentic AI, integrating intelligent automation into enterprise workflows." },
+  { year: "2025", title: "120+ Projects", description: "Delivered 120+ projects with 200+ certifications and a growing global footprint." },
+];
+
+const coreValues = [
+  { icon: Lightbulb, title: "Innovation First", description: "We push boundaries with emerging technologies like Agentic AI and low-code platforms." },
+  { icon: Shield, title: "Trust & Integrity", description: "Transparent partnerships built on honesty, reliability, and consistent delivery." },
+  { icon: Heart, title: "Client Obsession", description: "Every solution is shaped by deep understanding of our clients' unique challenges." },
+  { icon: Zap, title: "Speed & Agility", description: "Low-code acceleration means faster time-to-value without compromising quality." },
+];
+
+const expertise = [
+  { icon: Code2, label: "OutSystems Low-Code", count: "187+ Certifications" },
+  { icon: Brain, label: "Agentic AI", count: "AI-Powered Automation" },
+  { icon: Cloud, label: "Cloud & DevOps", count: "Multi-Cloud Expertise" },
+  { icon: Globe, label: "Digital Transformation", count: "End-to-End Consulting" },
+];
+
+const leadership = [
+  { name: "Technology Leadership", description: "12+ years of OutSystems expertise driving platform innovation and best practices across enterprise implementations." },
+  { name: "Delivery Excellence", description: "A proven track record of 120+ successful project deliveries with 100% client satisfaction across 6 industries." },
+  { name: "Industry Knowledge", description: "Deep domain expertise in Automotive, Logistics, Security Services, Manufacturing, Healthcare, and Real Estate." },
 ];
 
 const AboutPage = () => {
@@ -17,80 +59,340 @@ const AboutPage = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
+      <section className="relative pt-32 pb-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/5" />
+        <div className="absolute top-16 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 left-10 w-80 h-80 bg-accent/8 rounded-full blur-[100px]" />
+
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center max-w-3xl mx-auto"
+            transition={{ duration: 0.7 }}
+            className="max-w-4xl"
           >
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Link>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-6 text-foreground">
-              About <span className="gradient-text">Solverines</span>
+            <span className="inline-block text-sm font-semibold text-primary mb-4 tracking-wider uppercase">
+              About Solverines
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+              Engineering Digital Futures with{" "}
+              <span className="text-primary">Purpose & Precision</span>
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              We are a technology solutions company specializing in OutSystems, Agentic AI, Cloud, and Digital Transformation — helping enterprises innovate and scale.
+            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
+              We are a technology solutions company born from a passion for solving complex enterprise 
+              challenges — combining OutSystems low-code expertise, Agentic AI, and deep industry 
+              knowledge to deliver transformative digital outcomes.
             </p>
+          </motion.div>
+
+          {/* Quick stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4"
+          >
+            {[
+              { value: "12+", label: "Years of Experience", icon: Calendar },
+              { value: "120+", label: "Projects Delivered", icon: Rocket },
+              { value: "75+", label: "Team Members", icon: Users },
+              { value: "200+", label: "Certifications", icon: Award },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="bg-card/60 backdrop-blur-sm border border-border rounded-xl p-5 group hover:border-primary/30 transition-colors"
+              >
+                <stat.icon className="w-5 h-5 text-primary mb-3" />
+                <div className="text-2xl md:text-3xl font-bold text-foreground">{stat.value}</div>
+                <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+              </div>
+            ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-16">
+      {/* Mission & Vision */}
+      <section className="py-20 bg-secondary/30">
         <div className="container mx-auto px-6">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {values.map((item, i) => (
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-card border border-border rounded-2xl p-8 md:p-10 relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
+                  <Target className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  To empower enterprises with intelligent, scalable technology solutions that simplify 
+                  complex operations, accelerate digital transformation, and create measurable business 
+                  impact — all while maintaining the highest standards of quality and client partnership.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-card border border-border rounded-2xl p-8 md:p-10 relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
+                  <Eye className="w-6 h-6 text-accent-foreground" />
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  To be the most trusted technology partner for enterprises worldwide — recognized for 
+                  innovation in low-code development, AI-driven automation, and an unwavering commitment 
+                  to turning complex business challenges into elegant digital solutions.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Story */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto"
+          >
+            <div className="text-center mb-14">
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+                The Solverines <span className="text-primary">Story</span>
+              </h2>
+            </div>
+
+            <div className="bg-card border border-border rounded-2xl p-8 md:p-12">
+              <div className="flex items-center gap-3 mb-6">
+                <MapPin className="w-5 h-5 text-primary" />
+                <span className="text-sm font-medium text-muted-foreground">Chennai, India • Founded 2013</span>
+              </div>
+              <div className="space-y-5 text-muted-foreground leading-relaxed">
+                <p>
+                  Solverines was founded with a simple but powerful belief: <span className="text-foreground font-medium">technology should simplify, not complicate</span>. 
+                  Starting as a small team of OutSystems specialists in Chennai, we set out to help enterprises 
+                  replace legacy complexity with modern, maintainable digital solutions.
+                </p>
+                <p>
+                  Over 12 years, we've grown into a team of 75+ technologists, consultants, and innovators 
+                  serving clients across Automotive, Logistics, Security Services, Manufacturing, Healthcare, 
+                  and Real Estate. Our journey from a focused low-code consultancy to a full-spectrum digital 
+                  transformation partner reflects our commitment to evolving with our clients' needs.
+                </p>
+                <p>
+                  Today, with 200+ platform certifications and 120+ successfully delivered projects, Solverines 
+                  stands as a recognized OutSystems Silver Partner — and an emerging leader in Agentic AI, 
+                  bringing intelligent automation to enterprise workflows across industries.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="py-20 bg-secondary/30">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+              Our <span className="text-primary">Journey</span>
+            </h2>
+          </motion.div>
+
+          <div className="max-w-4xl mx-auto relative">
+            {/* Center line */}
+            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-px" />
+
+            {milestones.map((m, i) => (
               <motion.div
-                key={item.title}
+                key={m.year}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-card rounded-xl border border-border p-6 text-center"
+                className={`relative flex items-start gap-6 mb-10 last:mb-0 ${
+                  i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                }`}
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <item.icon className="w-6 h-6 text-primary" />
+                {/* Dot */}
+                <div className="absolute left-6 md:left-1/2 w-3 h-3 rounded-full bg-primary border-2 border-background -translate-x-1.5 mt-2 z-10 md:-translate-x-1.5" />
+
+                {/* Content */}
+                <div className={`ml-14 md:ml-0 md:w-[calc(50%-2rem)] ${i % 2 === 0 ? "md:pr-8 md:text-right" : "md:pl-8"}`}>
+                  <span className="text-sm font-bold text-primary">{m.year}</span>
+                  <h3 className="text-lg font-semibold text-foreground mt-1">{m.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{m.description}</p>
                 </div>
-                <h3 className="font-display font-semibold text-foreground mb-2">{item.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="py-16">
+      {/* Core Values */}
+      <section className="py-20">
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto bg-card rounded-xl border border-border p-8 sm:p-12"
+            className="text-center mb-14"
           >
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">Our Story</h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                With over 12 years of experience in the OutSystems ecosystem and a growing expertise in Agentic AI, Solverines has established itself as a trusted partner for enterprises undergoing digital transformation.
-              </p>
-              <p>
-                Based in Chennai, India, our team of 75+ experts combines deep technical knowledge with industry-specific insights to deliver solutions that create real business impact — from low-code application development to intelligent automation.
-              </p>
-              <p>
-                We believe technology should simplify, not complicate. That's why every solution we build is designed for scalability, maintainability, and measurable outcomes.
-              </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+              What We <span className="text-primary">Stand For</span>
+            </h2>
+            <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
+              The principles that guide every solution we build and every partnership we nurture.
+            </p>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {coreValues.map((v, i) => (
+              <motion.div
+                key={v.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-card border border-border rounded-xl p-7 text-center group hover:shadow-lg hover:shadow-primary/5 hover:border-primary/20 transition-all duration-500"
+              >
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/15 transition-colors">
+                  <v.icon className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2">{v.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{v.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Expertise */}
+      <section className="py-20 bg-secondary/30">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+              Our <span className="text-primary">Expertise</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+            {expertise.map((e, i) => (
+              <motion.div
+                key={e.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="bg-card border border-border rounded-xl p-6 group hover:border-primary/30 transition-all duration-300"
+              >
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <e.icon className="w-5 h-5 text-primary" />
+                </div>
+                <h3 className="font-semibold text-foreground text-sm">{e.label}</h3>
+                <p className="text-xs text-muted-foreground mt-1">{e.count}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership Strengths */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+              Leadership <span className="text-primary">Strengths</span>
+            </h2>
+          </motion.div>
+
+          <div className="max-w-4xl mx-auto space-y-5">
+            {leadership.map((l, i) => (
+              <motion.div
+                key={l.name}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-card border border-border rounded-xl p-7 flex items-start gap-5 group hover:border-primary/20 transition-colors"
+              >
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <CheckCircle2 className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground mb-1.5">{l.name}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{l.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-secondary/30">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <Building2 className="w-10 h-10 text-primary mx-auto mb-5" />
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+              Ready to Build Something <span className="text-primary">Exceptional</span>?
+            </h2>
+            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
+              Whether you're modernizing legacy systems, building new digital products, or exploring 
+              AI-powered automation — let's talk about how Solverines can help.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-primary/20"
+              >
+                Get in Touch
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/case-studies"
+                className="inline-flex items-center gap-2 border border-border bg-card text-foreground px-6 py-3 rounded-lg font-semibold hover:border-primary/30 transition-colors"
+              >
+                View Our Work
+                <ChevronRight className="w-4 h-4" />
+              </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
+      <AgenticSolutionsSection />
       <Footer />
     </div>
   );
