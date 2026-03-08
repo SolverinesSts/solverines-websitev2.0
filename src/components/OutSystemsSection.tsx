@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Rocket, Users, DollarSign, Globe, Award, Star, MapPin, Calendar } from "lucide-react";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import outsystemsHero from "@/assets/outsystems-hero.jpg";
 
 const features = [
