@@ -98,7 +98,7 @@ const HeroSection = () => {
       <div ref={emblaRef} className="overflow-hidden h-full">
         <div className="flex h-full">
           {slides.map((slide, i) => (
-            <div key={i} className="relative flex-[0_0_100%] min-w-0 h-full">
+            <div key={i} className="relative flex-[0_0_100%] min-w-0 h-full overflow-hidden">
               <motion.img
                 src={slide.image}
                 alt=""
