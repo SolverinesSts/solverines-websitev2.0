@@ -177,7 +177,7 @@ const AboutPage = () => {
             <div className="bg-card border border-border rounded-2xl p-8 md:p-12">
               <div className="flex items-center gap-3 mb-6">
                 <MapPin className="w-5 h-5 text-primary" />
-                <span className="text-sm font-medium text-muted-foreground">Chennai, India • Founded 2013</span>
+                <span className="text-sm font-medium text-muted-foreground">Chennai, India • Founded 2014</span>
               </div>
               <div className="space-y-5 text-muted-foreground leading-relaxed">
                 <p>
