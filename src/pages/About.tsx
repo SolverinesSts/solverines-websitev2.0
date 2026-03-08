@@ -202,49 +202,80 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-20 bg-secondary/30">
+      {/* Growth Story Timeline */}
+      <section className="py-24 bg-secondary/30 overflow-hidden">
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-14"
+            className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+            <span className="text-sm font-semibold text-primary uppercase tracking-wider">Our Evolution</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mt-3">
               Our <span className="text-primary">Growth Story</span>
             </h2>
-            <p className="text-muted-foreground mt-3 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
               Since its inception, Solverines has been driven by a vision to simplify enterprise technology through innovation, low-code development, and intelligent automation. Over the years, we have continuously evolved—expanding our expertise, strengthening partnerships, and delivering transformative solutions to global enterprises.
             </p>
           </motion.div>
 
-          <div className="max-w-4xl mx-auto relative">
-            {/* Center line */}
-            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-px" />
+          <div className="max-w-5xl mx-auto relative">
+            {/* Vertical line */}
+            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/60 via-primary/30 to-primary/10 md:-translate-x-px" />
 
-            {milestones.map((m, i) => (
-              <motion.div
-                key={m.year}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className={`relative flex items-start gap-6 mb-10 last:mb-0 ${
-                  i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
-              >
-                {/* Dot */}
-                <div className="absolute left-6 md:left-1/2 w-3 h-3 rounded-full bg-primary border-2 border-background -translate-x-1.5 mt-2 z-10 md:-translate-x-1.5" />
+            {milestones.map((m, i) => {
+              const isLeft = i % 2 === 0;
+              return (
+                <motion.div
+                  key={m.year}
+                  initial={{ opacity: 0, x: isLeft ? -40 : 40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className={`relative flex mb-12 last:mb-0 ${isLeft ? "md:justify-start" : "md:justify-end"}`}
+                >
+                  {/* Connector dot */}
+                  <div className="absolute left-8 md:left-1/2 top-6 z-20 -translate-x-1/2">
+                    <div className="w-4 h-4 rounded-full bg-primary shadow-lg shadow-primary/30 ring-4 ring-background" />
+                  </div>
 
-                {/* Content */}
-                <div className={`ml-14 md:ml-0 md:w-[calc(50%-2rem)] ${i % 2 === 0 ? "md:pr-8 md:text-right" : "md:pl-8"}`}>
-                  <span className="text-sm font-bold text-primary">{m.year}</span>
-                  <h3 className="text-lg font-semibold text-foreground mt-1">{m.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{m.description}</p>
-                </div>
-              </motion.div>
-            ))}
+                  {/* Connector line (horizontal) */}
+                  <div
+                    className={`hidden md:block absolute top-[1.65rem] w-8 h-px bg-primary/30 ${
+                      isLeft ? "left-[calc(50%+8px)]" : "right-[calc(50%+8px)]"
+                    }`}
+                    style={{ display: "none" }}
+                  />
+
+                  {/* Card */}
+                  <div className={`ml-16 md:ml-0 md:w-[calc(50%-3rem)] ${isLeft ? "md:pr-0" : "md:pl-0"}`}>
+                    <div className="group relative bg-card border border-border rounded-2xl p-6 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-500">
+                      {/* Year badge */}
+                      <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-bold mb-3">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {m.year}
+                      </div>
+
+                      <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        {m.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {m.description}
+                      </p>
+
+                      {/* Decorative corner accent */}
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-3xl rounded-tr-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+
+            {/* End dot */}
+            <div className="absolute left-8 md:left-1/2 -bottom-2 z-20 -translate-x-1/2">
+              <div className="w-3 h-3 rounded-full bg-primary/40 ring-4 ring-background" />
+            </div>
           </div>
         </div>
       </section>
