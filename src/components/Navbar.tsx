@@ -22,6 +22,8 @@ const Navbar = () => {
 
   // Detect if we're on the homepage (dark hero)
   const isHomepage = location.pathname === "/";
+  // Non-homepage pages always use the sticky scrolled style
+  const effectiveScrolled = isHomepage ? scrolled : true;
   // When not scrolled on homepage, use light text for dark hero
   const isOverDarkHero = isHomepage && !scrolled;
 
