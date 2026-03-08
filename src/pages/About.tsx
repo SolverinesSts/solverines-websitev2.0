@@ -213,7 +213,8 @@ const AboutPage = () => {
           >
             <span className="text-sm font-semibold text-primary uppercase tracking-wider">Our Evolution</span>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mt-3">
-              Our <span clagradssNassNassNassName="gradient-text         </h2>
+              Our <span className="gradient-text">Growth Story</span>
+            </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
               Since its inception, Solverines has been driven by a vision to simplify enterprise technology through innovation, low-code development, and intelligent automation. Over the years, we have continuously evolved—expanding our expertise, strengthening partnerships, and delivering transformative solutions to global enterprises.
             </p>
