@@ -220,7 +220,7 @@ const IndustriesPage = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Explore Our <span className="gradient-textIndustry Expertise</span>
+              Explore Our <span className="gradient-textdustry Expertise</span>
             </h2>
             <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
               Select an industry to discover how we solve its unique challenges.
@@ -356,7 +356,7 @@ const IndustriesPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Why Industries <span classNagrme="gradient-textTrust Us</span>
+              Why Industries <span classNagrmeme="gradient-textst Us</span>
             </h2>
           </motion.div>
 
@@ -391,7 +391,7 @@ const IndustriesPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              All <span classNamgradient-textary">Industries</span> at a Glance
+              All <span classNamgrae="gradient-textndustries</span> at a Glance
             </h2>
           </motion.div>
 
