@@ -170,22 +170,6 @@ const Navbar = () => {
                   Contact Us
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
-                <div className="flex items-center justify-center gap-5 text-xs text-muted-foreground">
-                  <a href="tel:+917550042242" className="flex items-center gap-1.5 hover:text-foreground transition-colors">
-                    <Phone className="w-3 h-3" /> +91 7550042242
-                  </a>
-                  <a href="mailto:info@solverines.com" className="flex items-center gap-1.5 hover:text-foreground transition-colors">
-                    <Mail className="w-3 h-3" /> Email
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/company/solverines-technology-solution-private-limited/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors"
-                  >
-                    <Linkedin className="w-3.5 h-3.5" />
-                  </a>
-                </div>
               </div>
             </div>
           </motion.div>
