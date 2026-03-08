@@ -25,12 +25,13 @@ import Footer from "@/components/Footer";
 import AgenticSolutionsSection from "@/components/AgenticSolutionsSection";
 
 const milestones = [
-  { year: "2013", title: "Founded", description: "Solverines established in Chennai with a vision to simplify enterprise technology." },
-  { year: "2015", title: "OutSystems Partnership", description: "Became an official OutSystems partner, specializing in low-code enterprise solutions." },
-  { year: "2018", title: "50+ Projects", description: "Crossed 50 delivered projects across Automotive, Logistics, and Financial Services." },
-  { year: "2020", title: "Silver Partner", description: "Achieved OutSystems Silver Partner status with 100+ platform certifications." },
-  { year: "2023", title: "Agentic AI Launch", description: "Expanded into Agentic AI, integrating intelligent automation into enterprise workflows." },
-  { year: "2025", title: "120+ Projects", description: "Delivered 120+ projects with 200+ certifications and a growing global footprint." },
+  { year: "2014", title: "Founded", description: "Solverines was established in Chennai, India, with a mission to simplify enterprise technology and help organizations accelerate digital transformation through modern application development." },
+  { year: "2015", title: "OutSystems Practice Launch", description: "Solverines became one of the early adopters of the OutSystems platform in India, establishing a dedicated practice focused on delivering enterprise-grade low-code solutions." },
+  { year: "2018", title: "50+ Projects Delivered", description: "Reached a major milestone by successfully delivering 50+ enterprise projects across industries including Automotive, Logistics, and Financial Services, helping organizations modernize their digital platforms." },
+  { year: "2020", title: "OutSystems Delivery & Sales Partner", description: "Achieved OutSystems Silver Partner status, backed by 100+ platform certifications, demonstrating deep technical expertise and strong delivery capabilities within the OutSystems ecosystem." },
+  { year: "2022", title: "Top 10 OutSystems Partner", description: "Recognized as a Top 10 OutSystems Partner across India and Singapore, reinforcing Solverines' position as a trusted partner for enterprise low-code transformation." },
+  { year: "2023", title: "Agentic AI Expansion", description: "Expanded our innovation focus into Agentic AI, integrating intelligent automation and AI-driven decision-making capabilities into enterprise applications and workflows." },
+  { year: "2025", title: "120+ Projects & Global Growth", description: "Successfully delivered 120+ enterprise projects, achieved 200+ certifications, and expanded our global footprint while continuing to drive innovation in low-code, AI, and enterprise digital transformation." },
 ];
 
 const coreValues = [
