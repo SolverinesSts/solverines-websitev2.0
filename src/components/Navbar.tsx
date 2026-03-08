@@ -9,6 +9,7 @@ const navLinks = [
   { label: "OutSystems", href: "/outsystems", isRoute: true },
   { label: "Services", href: "/services", isRoute: true },
   { label: "Industries", href: "/#industries", isRoute: false },
+  { label: "Case Studies", href: "/case-studies", isRoute: true },
   { label: "About", href: "/about", isRoute: true },
   { label: "Careers", href: "/careers", isRoute: true },
 ];
