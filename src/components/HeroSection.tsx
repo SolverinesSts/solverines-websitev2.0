@@ -145,7 +145,7 @@ const HeroSection = () => {
                   className="text-4xl sm:text-5xl lg:text-[3.8rem] xl:text-7xl font-display font-bold leading-[1.08] mb-6 text-white"
                 >
                   {slides[selectedIndex].title[0]}
-                  <span className="text-primary">{slides[selectedIndex].title[1]}</span>
+                  <span className="bg-gradient-to-r from-purple-300 via-violet-200 to-fuchsia-300 bg-clip-text text-transparent">{slides[selectedIndex].title[1]}</span>
                   {slides[selectedIndex].title[2]}
                 </motion.h1>
 
