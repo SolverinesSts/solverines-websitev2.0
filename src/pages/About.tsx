@@ -19,10 +19,12 @@ import {
   Rocket,
   Building2,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AgenticSolutionsSection from "@/components/AgenticSolutionsSection";
+import heroBanner from "@/assets/banner-2.jpg";
 
 const milestones = [
   { year: "2014", title: "Founded", description: "Solverines was established in Chennai, India, with a mission to simplify enterprise technology and help organizations accelerate digital transformation through modern application development." },
@@ -59,56 +61,75 @@ const AboutPage = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/5" />
-        <div className="absolute top-16 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-accent/8 rounded-full blur-[100px]" />
+      {/* ═══ Cinematic Hero ═══ */}
+      <section className="relative h-[75vh] min-h-[550px] overflow-hidden">
+        <motion.div
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1.02 }}
+          transition={{ duration: 12, ease: "linear" }}
+          className="absolute inset-0"
+        >
+          <img src={heroBanner} alt="" className="w-full h-full object-cover" />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/3 left-1/3 w-64 h-64 bg-teal/10 rounded-full blur-[100px]" />
 
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-4xl"
-          >
-            <span className="inline-block text-sm font-semibold text-primary mb-4 tracking-wider uppercase">
-              About Solverines
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-              Engineering Digital Futures with{" "}
-              <span className="text-primary">Purpose & Precision</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              We are a technology solutions company born from a passion for solving complex enterprise 
-              challenges — combining OutSystems low-code expertise, Agentic AI, and deep industry 
-              knowledge to deliver transformative digital outcomes.
-            </p>
-          </motion.div>
-
-          {/* Quick stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4"
-          >
-            {[
-              { value: "12+", label: "Years of Experience", icon: Calendar },
-              { value: "120+", label: "Projects Delivered", icon: Rocket },
-              { value: "75+", label: "Team Members", icon: Users },
-              { value: "200+", label: "Certifications", icon: Award },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-card/60 backdrop-blur-sm border border-border rounded-xl p-5 group hover:border-primary/30 transition-colors"
+        <div className="absolute inset-0 flex items-center z-10">
+          <div className="container mx-auto px-6 lg:px-10">
+            <div className="max-w-3xl">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="inline-flex items-center gap-2 bg-white/[0.08] backdrop-blur-md text-white/80 px-5 py-2 rounded-full text-xs font-semibold mb-7 border border-white/[0.12]"
               >
-                <stat.icon className="w-5 h-5 text-primary mb-3" />
-                <div className="text-2xl md:text-3xl font-bold text-foreground">{stat.value}</div>
-                <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
-              </div>
-            ))}
-          </motion.div>
+                <Building2 className="w-3.5 h-3.5 text-primary-light" />
+                About Solverines · Since 2014
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.3 }}
+                className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-7xl font-display font-bold leading-[1.08] mb-7 text-white"
+              >
+                Engineering Digital Futures with{" "}
+                <span className="bg-gradient-to-r from-purple-300 via-violet-200 to-fuchsia-300 bg-clip-text text-transparent">
+                  Purpose & Precision
+                </span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.45 }}
+                className="text-lg sm:text-xl text-white/55 max-w-xl mb-10 leading-relaxed"
+              >
+                We are a technology solutions company born from a passion for solving complex enterprise challenges — combining OutSystems low-code expertise, Agentic AI, and deep industry knowledge.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.55 }}
+                className="flex flex-wrap gap-6"
+              >
+                {[
+                  { value: "12+", label: "Years" },
+                  { value: "120+", label: "Projects" },
+                  { value: "75+", label: "Team" },
+                  { value: "200+", label: "Certifications" },
+                ].map((stat) => (
+                  <div key={stat.label} className="text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-white">{stat.value}</div>
+                    <div className="text-xs text-white/50 mt-0.5">{stat.label}</div>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
