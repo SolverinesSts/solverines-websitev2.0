@@ -212,8 +212,11 @@ const AboutPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Our <span className="text-primary">Journey</span>
+              Our <span className="text-primary">Growth Story</span>
             </h2>
+            <p className="text-muted-foreground mt-3 max-w-2xl mx-auto leading-relaxed">
+              Since its inception, Solverines has been driven by a vision to simplify enterprise technology through innovation, low-code development, and intelligent automation. Over the years, we have continuously evolved—expanding our expertise, strengthening partnerships, and delivering transformative solutions to global enterprises.
+            </p>
           </motion.div>
 
           <div className="max-w-4xl mx-auto relative">
