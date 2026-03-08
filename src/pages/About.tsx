@@ -170,7 +170,7 @@ const AboutPage = () => {
           >
             <div className="text-center mb-14">
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-                The Solverines <span className="gradient-textory</span>
+                The Solverines <span className="gradient-text/span>
               </h2>
             </div>
 
@@ -213,7 +213,7 @@ const AboutPage = () => {
           >
             <span className="text-sm font-semibold text-primary uppercase tracking-wider">Our Evolution</span>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mt-3">
-              Our <span clagradssName="gradient-textowth Story</span>
+              Our <span clagradssNassName="gradient-textory</span>
             </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
               Since its inception, Solverines has been driven by a vision to simplify enterprise technology through innovation, low-code development, and intelligent automation. Over the years, we have continuously evolved—expanding our expertise, strengthening partnerships, and delivering transformative solutions to global enterprises.
@@ -290,7 +290,7 @@ const AboutPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              What We <span clgradient-texttexttextary">Stand For</span>
+              What We <span clgradienassName="gradient-text For</span>
             </h2>
             <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
               The principles that guide every solution we build and every partnership we nurture.
