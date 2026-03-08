@@ -202,22 +202,32 @@ const OutSystemsSection = () => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
             {certifications.map((cert, i) => (
               <motion.div
                 key={cert.name}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.04 }}
-                className="group relative bg-card border border-border rounded-xl p-5 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden"
+                transition={{ delay: i * 0.03 }}
+                className="group relative bg-card border border-border rounded-2xl p-5 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-400 text-center overflow-hidden"
               >
-                {/* Subtle gradient bar at top */}
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${cert.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
-                <div className="font-display text-3xl font-bold text-foreground mb-1">
+                {/* Badge image */}
+                <div className="w-16 h-16 mx-auto mb-3 relative">
+                  <img
+                    src={cert.badge}
+                    alt={cert.name}
+                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+
+                {/* Count */}
+                <div className="font-display text-2xl font-bold text-foreground mb-1">
                   {cert.count}
                 </div>
-                <p className="text-xs text-muted-foreground leading-snug">{cert.name}</p>
+
+                {/* Name */}
+                <p className="text-xs text-muted-foreground leading-snug font-medium">{cert.name}</p>
               </motion.div>
             ))}
           </div>
