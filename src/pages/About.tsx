@@ -328,7 +328,8 @@ const AboutPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Our <span clagradient-ssName="gssName="gradient-text            </h2>
+              Our <span className="gradient-text">Expertise</span>
+            </h2>
           </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
