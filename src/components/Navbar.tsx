@@ -108,26 +108,22 @@ const Navbar = () => {
               />
             </Link>
 
-            {/* Desktop nav links - pill style */}
-            <div className="hidden lg:flex items-center gap-1 bg-muted/50 rounded-xl p-1">
+            {/* Desktop nav links */}
+            <div className="hidden lg:flex items-center gap-7">
               {navLinks.map((link) => {
                 const active = isActive(link);
-                const className = `relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                const className = `relative text-sm font-medium transition-colors duration-200 py-1 ${
                   active
-                    ? "text-primary-foreground"
-                    : "text-foreground/60 hover:text-foreground hover:bg-muted/80"
+                    ? "text-primary"
+                    : "text-foreground/60 hover:text-foreground"
                 }`;
 
                 const inner = (
                   <>
+                    {link.label}
                     {active && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        className="absolute inset-0 bg-primary rounded-lg shadow-md shadow-primary/25"
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
+                      <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary" />
                     )}
-                    <span className="relative z-10">{link.label}</span>
                   </>
                 );
 
