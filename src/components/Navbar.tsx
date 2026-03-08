@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import solverineLogo from "@/assets/solverines-logo.png";
 
@@ -35,147 +35,179 @@ const Navbar = () => {
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-background/95 backdrop-blur-xl shadow-lg shadow-foreground/[0.04] border-b border-border"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-[72px]">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group shrink-0">
-            <img
-              src={solverineLogo}
-              alt="Solverines"
-              className="h-9 transition-transform duration-300 group-hover:scale-105"
-            />
-          </Link>
-
-          {/* Desktop: Center nav links */}
-          <div className="hidden lg:flex items-center gap-1 bg-card/60 backdrop-blur-sm border border-border/60 rounded-full px-2 py-1.5">
-            {navLinks.map((link) => {
-              const active = isActive(link);
-              const inner = (
-                <>
-                  {link.label}
-                  {active && (
-                    <motion.div
-                      layoutId="nav-pill"
-                      className="absolute inset-0 bg-primary/10 rounded-full -z-10"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                </>
-              );
-
-              const className = `relative text-sm font-medium px-4 py-2 rounded-full transition-colors duration-200 ${
-                active ? "text-primary" : "text-foreground/65 hover:text-foreground"
-              }`;
-
-              return link.isRoute ? (
-                <Link key={link.label} to={link.href} className={className}>
-                  {inner}
+    <>
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-0 left-0 right-0 z-50"
+      >
+        <div className={`transition-all duration-500 ${
+          scrolled ? "pt-0" : "pt-3"
+        }`}>
+          <div className={`mx-auto transition-all duration-500 ${
+            scrolled
+              ? "max-w-full bg-background/90 backdrop-blur-2xl border-b border-border/50 shadow-lg shadow-foreground/[0.03]"
+              : "max-w-[1360px] mx-4 lg:mx-auto bg-background/70 backdrop-blur-xl rounded-2xl border border-border/40 shadow-xl shadow-foreground/[0.04]"
+          }`}>
+            <div className="px-5 lg:px-8">
+              <div className="flex items-center justify-between h-16">
+                {/* Logo */}
+                <Link to="/" className="flex items-center group shrink-0">
+                  <img
+                    src={solverineLogo}
+                    alt="Solverines"
+                    className="h-8 transition-all duration-300 group-hover:scale-105"
+                  />
                 </Link>
-              ) : (
-                <a key={link.label} href={link.href} className={className}>
-                  {inner}
-                </a>
-              );
-            })}
-          </div>
 
-          {/* Desktop: Right side — contact info + CTA */}
-          <div className="hidden lg:flex items-center">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity shadow-md shadow-primary/20"
-            >
-              Contact Us
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+                {/* Desktop nav links */}
+                <div className="hidden lg:flex items-center gap-0.5">
+                  {navLinks.map((link) => {
+                    const active = isActive(link);
 
-          {/* Mobile toggle */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-foreground hover:bg-muted transition-colors"
-          >
-            <AnimatePresence mode="wait">
-              {mobileOpen ? (
-                <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                  <X className="w-5 h-5" />
-                </motion.div>
-              ) : (
-                <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                  <Menu className="w-5 h-5" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </button>
-        </div>
-      </div>
+                    const content = (
+                      <span className="relative z-10 flex items-center gap-1.5">
+                        {link.label}
+                      </span>
+                    );
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden overflow-hidden"
-          >
-            <div className="bg-background/98 backdrop-blur-xl mx-4 mb-4 rounded-2xl border border-border shadow-2xl shadow-foreground/5">
-              <div className="flex flex-col p-3">
-                {navLinks.map((link, i) => {
-                  const active = isActive(link);
-                  const className = `flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium transition-all duration-200 ${
-                    active
-                      ? "bg-primary/10 text-primary"
-                      : "text-foreground/70 hover:bg-muted hover:text-foreground"
-                  }`;
-                  const inner = (
-                    <motion.span
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.04 }}
-                      className="flex items-center gap-3"
-                    >
-                      {active && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
-                      {link.label}
-                    </motion.span>
-                  );
-                  return link.isRoute ? (
-                    <Link key={link.label} to={link.href} className={className}>
-                      {inner}
-                    </Link>
-                  ) : (
-                    <a key={link.label} href={link.href} className={className}>
-                      {inner}
-                    </a>
-                  );
-                })}
-              </div>
+                    const className = `relative text-[13px] font-medium px-3.5 py-2 rounded-lg transition-all duration-200 ${
+                      active
+                        ? "text-primary"
+                        : "text-foreground/60 hover:text-foreground hover:bg-foreground/[0.04]"
+                    }`;
 
-              <div className="border-t border-border p-4 space-y-4">
-                <Link
-                  to="/contact"
-                  className="flex items-center justify-center gap-1.5 bg-primary text-primary-foreground text-sm font-semibold px-5 py-3.5 rounded-xl shadow-lg shadow-primary/20"
+                    const indicator = active ? (
+                      <motion.div
+                        layoutId="nav-active"
+                        className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-[2px] rounded-full bg-primary"
+                        transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                      />
+                    ) : null;
+
+                    return link.isRoute ? (
+                      <Link key={link.label} to={link.href} className={className}>
+                        {content}
+                        {indicator}
+                      </Link>
+                    ) : (
+                      <a key={link.label} href={link.href} className={className}>
+                        {content}
+                        {indicator}
+                      </a>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop CTA */}
+                <div className="hidden lg:flex items-center">
+                  <Link
+                    to="/contact"
+                    className="group inline-flex items-center gap-2 bg-primary text-primary-foreground text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:-translate-y-px"
+                  >
+                    Contact Us
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+
+                {/* Mobile toggle */}
+                <button
+                  onClick={() => setMobileOpen(!mobileOpen)}
+                  className="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-foreground/5 transition-colors"
                 >
-                  Contact Us
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
+                  <div className="w-5 h-4 flex flex-col justify-between items-center">
+                    <motion.span
+                      animate={mobileOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="w-full h-[1.5px] bg-foreground rounded-full origin-center block"
+                    />
+                    <motion.span
+                      animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+                      transition={{ duration: 0.15 }}
+                      className="w-full h-[1.5px] bg-foreground rounded-full block"
+                    />
+                    <motion.span
+                      animate={mobileOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="w-full h-[1.5px] bg-foreground rounded-full origin-center block"
+                    />
+                  </div>
+                </button>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <>
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setMobileOpen(false)}
+                className="fixed inset-0 bg-foreground/20 backdrop-blur-sm lg:hidden"
+                style={{ top: 0 }}
+              />
+
+              {/* Panel */}
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:hidden relative mx-4 mt-2"
+              >
+                <div className="bg-background rounded-2xl border border-border shadow-2xl shadow-foreground/10 overflow-hidden">
+                  <div className="p-2">
+                    {navLinks.map((link, i) => {
+                      const active = isActive(link);
+                      const className = `flex items-center gap-3 w-full px-4 py-3.5 rounded-xl text-[15px] font-medium transition-all duration-200 ${
+                        active
+                          ? "bg-primary text-primary-foreground"
+                          : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                      }`;
+                      const inner = (
+                        <motion.span
+                          initial={{ opacity: 0, x: -15 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.05 + i * 0.03, ease: "easeOut" }}
+                        >
+                          {link.label}
+                        </motion.span>
+                      );
+                      return link.isRoute ? (
+                        <Link key={link.label} to={link.href} className={className}>
+                          {inner}
+                        </Link>
+                      ) : (
+                        <a key={link.label} href={link.href} className={className}>
+                          {inner}
+                        </a>
+                      );
+                    })}
+                  </div>
+
+                  <div className="p-3 pt-0">
+                    <Link
+                      to="/contact"
+                      className="flex items-center justify-center gap-2 bg-primary text-primary-foreground text-sm font-semibold w-full py-3.5 rounded-xl shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:shadow-primary/30"
+                    >
+                      Contact Us
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+    </>
   );
 };
 
