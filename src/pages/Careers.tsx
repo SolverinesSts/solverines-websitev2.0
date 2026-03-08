@@ -30,7 +30,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
-import careersBanner from "@/assets/banner-3.jpg";
+import careersBanner from "@/assets/hero-careers.jpg";
 
 const openings = [
   {

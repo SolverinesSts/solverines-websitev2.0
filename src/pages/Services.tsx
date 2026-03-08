@@ -10,6 +10,7 @@ import servicesApps from "@/assets/services-apps.jpg";
 import servicesProduct from "@/assets/services-product.jpg";
 import servicesAnalytics from "@/assets/services-analytics.jpg";
 import servicesConsulting from "@/assets/services-consulting.jpg";
+import heroServices from "@/assets/hero-services.jpg";
 
 const services = [
   {
@@ -161,7 +162,7 @@ const ServicesPage = () => {
           transition={{ duration: 12, ease: "linear" }}
           className="absolute inset-0"
         >
-          <img src={servicesConsulting} alt="" className="w-full h-full object-cover" />
+          <img src={heroServices} alt="" className="w-full h-full object-cover" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />

@@ -8,7 +8,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import OutSystemsSection from "@/components/OutSystemsSection";
-import outsystemsHero from "@/assets/outsystems-hero.jpg";
+import outsystemsHero from "@/assets/hero-outsystems.jpg";
 
 const whyChoose = [
   { icon: Zap, title: "Rapid Development", description: "Reduce development time by up to 50% using an intuitive drag-and-drop interface and pre-built templates.", accent: "from-primary to-accent" },
