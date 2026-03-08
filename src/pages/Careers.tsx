@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -14,25 +14,76 @@ import {
   Mail,
   Phone,
   ChevronDown,
+  Rocket,
+  GraduationCap,
+  Heart,
+  Users,
+  Zap,
+  Shield,
+  ArrowRight,
+  Sparkles,
+  Building2,
+  Code2,
+  Brain,
+  Cloud,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
 
 const openings = [
-  { title: "Senior OutSystems Developer", location: "Chennai, India", type: "Full-time", department: "Engineering" },
-  { title: "Agentic AI Engineer", location: "Chennai, India", type: "Full-time", department: "AI & Innovation" },
-  { title: "Cloud Solutions Architect", location: "Chennai, India", type: "Full-time", department: "Cloud Services" },
-  { title: "Business Analyst", location: "Chennai, India", type: "Full-time", department: "Consulting" },
+  {
+    title: "Senior OutSystems Developer",
+    location: "Chennai, India",
+    type: "Full-time",
+    department: "Engineering",
+    icon: Code2,
+    color: "primary" as const,
+    description: "Build enterprise-grade applications using OutSystems low-code platform with 3+ years of experience.",
+  },
+  {
+    title: "Agentic AI Engineer",
+    location: "Chennai, India",
+    type: "Full-time",
+    department: "AI & Innovation",
+    icon: Brain,
+    color: "teal" as const,
+    description: "Design and implement AI-driven automation solutions for enterprise workflows and decision systems.",
+  },
+  {
+    title: "Cloud Solutions Architect",
+    location: "Chennai, India",
+    type: "Full-time",
+    department: "Cloud Services",
+    icon: Cloud,
+    color: "amber" as const,
+    description: "Architect scalable cloud infrastructure and lead migration strategies for enterprise clients.",
+  },
+  {
+    title: "Business Analyst",
+    location: "Chennai, India",
+    type: "Full-time",
+    department: "Consulting",
+    icon: Briefcase,
+    color: "accent" as const,
+    description: "Bridge the gap between business needs and technology solutions through requirements analysis.",
+  },
 ];
 
 const perks = [
-  "Competitive compensation & benefits",
-  "Work on cutting-edge technologies",
-  "Continuous learning & certifications",
-  "Collaborative & inclusive culture",
-  "Career growth opportunities",
-  "Flexible work environment",
+  { icon: Rocket, title: "Cutting-Edge Tech", description: "Work with OutSystems, AI, and cloud-native technologies" },
+  { icon: GraduationCap, title: "Learning & Certs", description: "Sponsored certifications and continuous upskilling" },
+  { icon: Heart, title: "Work-Life Balance", description: "Flexible hours and hybrid work environment" },
+  { icon: Users, title: "Team Culture", description: "Collaborative, inclusive, and innovation-driven" },
+  { icon: Zap, title: "Career Growth", description: "Clear career paths with mentorship programs" },
+  { icon: Shield, title: "Great Benefits", description: "Competitive pay, health insurance, and more" },
+];
+
+const stats = [
+  { value: "75+", label: "Team Members" },
+  { value: "200+", label: "Certifications" },
+  { value: "6+", label: "Industries" },
+  { value: "12+", label: "Years Growing" },
 ];
 
 const CareersPage = () => {
@@ -48,6 +99,7 @@ const CareersPage = () => {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [dragActive, setDragActive] = useState(false);
+  const [hoveredJob, setHoveredJob] = useState<number | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -66,7 +118,11 @@ const CareersPage = () => {
   };
 
   const isValidFile = (file: File) => {
-    const allowed = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+    const allowed = [
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ];
     if (!allowed.includes(file.type)) {
       toast({ title: "Invalid file type", description: "Please upload a PDF or DOC/DOCX file.", variant: "destructive" });
       return false;
@@ -84,334 +140,469 @@ const CareersPage = () => {
       toast({ title: "Missing fields", description: "Please fill in all required fields.", variant: "destructive" });
       return;
     }
-
-    // Build mailto link as fallback
     const subject = encodeURIComponent(`Career Application: ${formData.position}`);
     const body = encodeURIComponent(
       `Name: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nPosition: ${formData.position}\nExperience: ${formData.experience}\n\nMessage:\n${formData.message}\n\n(Resume attached separately)`
     );
     window.open(`mailto:info@solverines.com?subject=${subject}&body=${body}`, "_blank");
-
     setSubmitted(true);
     toast({ title: "Application initiated!", description: "Your email client has been opened. Please attach your resume and send." });
   };
+
+  const colorMap = {
+    primary: { bg: "bg-primary/10", text: "text-primary", border: "border-primary/20", hoverBorder: "hover:border-primary/40", fill: "bg-primary" },
+    teal: { bg: "bg-teal/10", text: "text-teal", border: "border-teal/20", hoverBorder: "hover:border-teal/40", fill: "bg-teal" },
+    amber: { bg: "bg-amber/10", text: "text-amber", border: "border-amber/20", hoverBorder: "hover:border-amber/40", fill: "bg-amber" },
+    accent: { bg: "bg-accent/10", text: "text-accent", border: "border-accent/20", hoverBorder: "hover:border-accent/40", fill: "bg-accent" },
+  };
+
+  const inputClass = "w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all duration-200";
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
+      <section className="pt-32 pb-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-teal-muted/20" />
+        <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-primary/6 rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-teal/5 rounded-full blur-[120px]" />
+
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center max-w-3xl mx-auto"
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto text-center"
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Home
             </Link>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-6 text-foreground">
-              Join <span className="gradient-text">Our Team</span>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 }}
+              className="inline-flex items-center gap-2 bg-primary/10 text-primary text-sm font-semibold px-4 py-2 rounded-full mb-6"
+            >
+              <Sparkles className="w-4 h-4" />
+              We're Hiring
+            </motion.div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-bold leading-[1.05] mb-6 text-foreground">
+              Build the Future
+              <br />
+              <span className="gradient-text">With Us</span>
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Build your career with Solverines. Work on transformative projects with talented people who share your passion for technology.
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10">
+              Join a team of passionate technologists solving complex enterprise challenges with OutSystems, AI, and cloud innovation.
             </p>
+
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="#openings"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3.5 rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-primary/25"
+              >
+                View Open Roles <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#apply"
+                className="inline-flex items-center gap-2 bg-card border border-border text-foreground px-7 py-3.5 rounded-xl font-semibold text-sm hover:border-primary/30 transition-colors"
+              >
+                Apply Directly
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Stats strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="mt-16 max-w-3xl mx-auto"
+          >
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 + i * 0.08 }}
+                  className="bg-card/70 backdrop-blur-sm border border-border rounded-2xl p-5 text-center group hover:border-primary/20 transition-colors"
+                >
+                  <div className="text-2xl md:text-3xl font-display font-bold text-foreground">{stat.value}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Perks */}
-      <section className="py-12">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl font-display font-bold text-foreground mb-6 text-center">Why Work With Us</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {perks.map((perk, i) => (
-                <motion.div
-                  key={perk}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="bg-card rounded-lg border border-border px-5 py-4 text-sm text-foreground font-medium"
-                >
-                  {perk}
-                </motion.div>
-              ))}
-            </div>
+      {/* Why Join Us */}
+      <section className="py-24 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/20 to-background" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="inline-block text-sm font-semibold text-teal uppercase tracking-wider bg-teal-muted px-4 py-1.5 rounded-full mb-4">
+              Life at Solverines
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mt-3">
+              Why You'll <span className="gradient-text-warm">Love It Here</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {perks.map((perk, i) => (
+              <motion.div
+                key={perk.title}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="group relative bg-card border border-border rounded-2xl p-7 hover:border-primary/25 hover:shadow-xl hover:shadow-primary/5 transition-all duration-500 overflow-hidden"
+              >
+                <div className="absolute -top-8 -right-8 w-24 h-24 bg-primary/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="relative">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/15 transition-colors">
+                    <perk.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-display font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                    {perk.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{perk.description}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Openings */}
-      <section className="py-16">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl font-display font-bold text-foreground mb-8 text-center">Open Positions</h2>
-            <div className="space-y-4">
-              {openings.map((job, i) => (
+      {/* Open Positions */}
+      <section id="openings" className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/4 via-background to-teal/3" />
+        <div className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[150px]" />
+
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider bg-primary-muted px-4 py-1.5 rounded-full mb-4">
+              Open Roles
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mt-3">
+              Find Your <span className="gradient-text">Perfect Role</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
+              Explore our current openings and take the next step in your career journey.
+            </p>
+          </motion.div>
+
+          <div className="max-w-4xl mx-auto space-y-5">
+            {openings.map((job, i) => {
+              const c = colorMap[job.color];
+              const isHovered = hoveredJob === i;
+
+              return (
                 <motion.div
                   key={job.title}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="bg-card rounded-xl border border-border p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  transition={{ delay: i * 0.1 }}
+                  onMouseEnter={() => setHoveredJob(i)}
+                  onMouseLeave={() => setHoveredJob(null)}
+                  className={`group relative bg-card border rounded-2xl overflow-hidden transition-all duration-500 ${
+                    isHovered ? `${c.border} shadow-xl` : "border-border"
+                  }`}
                 >
-                  <div>
-                    <h3 className="font-display font-semibold text-foreground mb-1">{job.title}</h3>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                      <span className="flex items-center gap-1"><Briefcase className="w-3 h-3" />{job.department}</span>
-                      <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{job.location}</span>
-                      <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{job.type}</span>
+                  {/* Top accent line */}
+                  <div className={`absolute top-0 left-0 right-0 h-0.5 ${c.fill} scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left`} />
+
+                  <div className="p-6 md:p-8">
+                    <div className="flex flex-col md:flex-row md:items-center gap-6">
+                      {/* Icon */}
+                      <motion.div
+                        animate={{ scale: isHovered ? 1.05 : 1 }}
+                        transition={{ duration: 0.3 }}
+                        className={`w-14 h-14 rounded-2xl ${c.bg} flex items-center justify-center shrink-0`}
+                      >
+                        <job.icon className={`w-7 h-7 ${c.text}`} />
+                      </motion.div>
+
+                      {/* Content */}
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-display font-bold text-xl text-foreground mb-1 group-hover:text-primary transition-colors">
+                          {job.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed mb-3">{job.description}</p>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground bg-secondary rounded-lg px-3 py-1.5">
+                            <Building2 className="w-3 h-3" />{job.department}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground bg-secondary rounded-lg px-3 py-1.5">
+                            <MapPin className="w-3 h-3" />{job.location}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground bg-secondary rounded-lg px-3 py-1.5">
+                            <Clock className="w-3 h-3" />{job.type}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* CTA */}
+                      <a
+                        href="#apply"
+                        className={`inline-flex items-center gap-2 ${c.fill} text-white text-sm font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-all shadow-lg shrink-0`}
+                      >
+                        Apply <ArrowRight className="w-4 h-4" />
+                      </a>
                     </div>
                   </div>
-                  <a
-                    href="#apply"
-                    className="inline-flex items-center justify-center bg-primary text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity shadow-md shadow-primary/20 whitespace-nowrap"
-                  >
-                    Apply Now
-                  </a>
                 </motion.div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Application Form */}
-      <section id="apply" className="py-20 bg-secondary/30">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-10"
-            >
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground">
-                Apply <span className="text-primary">Now</span>
-              </h2>
-              <p className="text-muted-foreground mt-3 max-w-lg mx-auto">
-                Interested in joining Solverines? Fill out the form below and we'll get back to you.
-              </p>
-            </motion.div>
+      <section id="apply" className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-secondary/20" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/3 rounded-full blur-[180px]" />
 
-            {submitted ? (
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid lg:grid-cols-[1fr_1.4fr] gap-10 items-start">
+
+              {/* Left: Info panel */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="bg-card border border-border rounded-2xl p-10 text-center"
-              >
-                <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-5" />
-                <h3 className="text-2xl font-bold text-foreground mb-3">Application Submitted!</h3>
-                <p className="text-muted-foreground mb-6">
-                  Thank you for your interest. Please complete the email in your mail client with your resume attached. Our team will review your application and get back to you soon.
-                </p>
-                <button
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFormData({ fullName: "", email: "", phone: "", position: "", experience: "", message: "" });
-                    setResumeFile(null);
-                  }}
-                  className="text-sm text-primary font-semibold hover:underline"
-                >
-                  Submit Another Application
-                </button>
-              </motion.div>
-            ) : (
-              <motion.form
-                onSubmit={handleSubmit}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-card border border-border rounded-2xl p-8 md:p-10 space-y-6"
+                className="lg:sticky lg:top-32"
               >
-                {/* Name & Email */}
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-muted-foreground" />
-                      Full Name <span className="text-destructive">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="fullName"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      placeholder="Your full name"
-                      required
-                      maxLength={100}
-                      className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-muted-foreground" />
-                      Email <span className="text-destructive">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="you@example.com"
-                      required
-                      maxLength={255}
-                      className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Phone & Position */}
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-muted-foreground" />
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+91 9876543210"
-                      maxLength={20}
-                      className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-                      <Briefcase className="w-3.5 h-3.5 text-muted-foreground" />
-                      Position <span className="text-destructive">*</span>
-                    </label>
-                    <div className="relative">
-                      <select
-                        name="position"
-                        value={formData.position}
-                        onChange={handleChange}
-                        required
-                        className="w-full appearance-none rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors pr-10"
-                      >
-                        <option value="">Select a position</option>
-                        {openings.map((job) => (
-                          <option key={job.title} value={job.title}>{job.title}</option>
-                        ))}
-                        <option value="Other">Other</option>
-                      </select>
-                      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Experience */}
-                <div>
-                  <label className="text-sm font-medium text-foreground mb-2 block">
-                    Years of Experience
-                  </label>
-                  <div className="relative">
-                    <select
-                      name="experience"
-                      value={formData.experience}
-                      onChange={handleChange}
-                      className="w-full appearance-none rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors pr-10"
-                    >
-                      <option value="">Select experience level</option>
-                      <option value="0-1">0 – 1 years</option>
-                      <option value="1-3">1 – 3 years</option>
-                      <option value="3-5">3 – 5 years</option>
-                      <option value="5-8">5 – 8 years</option>
-                      <option value="8+">8+ years</option>
-                    </select>
-                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-                  </div>
-                </div>
-
-                {/* Resume Upload */}
-                <div>
-                  <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-muted-foreground" />
-                    Upload Resume
-                  </label>
-                  <div
-                    onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
-                    onDragLeave={() => setDragActive(false)}
-                    onDrop={handleFileDrop}
-                    className={`relative rounded-xl border-2 border-dashed p-8 text-center transition-colors cursor-pointer ${
-                      dragActive
-                        ? "border-primary bg-primary/5"
-                        : resumeFile
-                        ? "border-primary/30 bg-primary/5"
-                        : "border-border hover:border-primary/30"
-                    }`}
-                  >
-                    <input
-                      type="file"
-                      accept=".pdf,.doc,.docx"
-                      onChange={handleFileSelect}
-                      className="absolute inset-0 opacity-0 cursor-pointer"
-                    />
-                    {resumeFile ? (
-                      <div className="flex items-center justify-center gap-3">
-                        <FileText className="w-8 h-8 text-primary" />
-                        <div className="text-left">
-                          <p className="text-sm font-medium text-foreground">{resumeFile.name}</p>
-                          <p className="text-xs text-muted-foreground">{(resumeFile.size / 1024).toFixed(0)} KB</p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={(e) => { e.stopPropagation(); setResumeFile(null); }}
-                          className="ml-3 p-1 rounded-full hover:bg-destructive/10 transition-colors"
-                        >
-                          <X className="w-4 h-4 text-destructive" />
-                        </button>
-                      </div>
-                    ) : (
-                      <>
-                        <Upload className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
-                        <p className="text-sm text-muted-foreground">
-                          <span className="text-primary font-semibold">Click to upload</span> or drag and drop
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-1">PDF, DOC, DOCX (max 5MB)</p>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Cover Letter / Message */}
-                <div>
-                  <label className="text-sm font-medium text-foreground mb-2 block">
-                    Cover Letter / Message
-                  </label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={4}
-                    maxLength={2000}
-                    placeholder="Tell us about yourself, your relevant experience, and why you'd like to join Solverines..."
-                    className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
-                  />
-                </div>
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  className="w-full bg-primary text-primary-foreground font-semibold py-3.5 rounded-lg hover:opacity-90 transition-opacity shadow-lg shadow-primary/20 text-sm"
-                >
-                  Submit Application
-                </button>
-                <p className="text-xs text-muted-foreground text-center">
-                  Your application will be sent via email. Please attach your resume in the email that opens.
+                <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider bg-primary-muted px-4 py-1.5 rounded-full mb-4">
+                  Apply Now
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground mb-4">
+                  Ready to Make an <span className="gradient-text">Impact</span>?
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-8">
+                  Fill out the form and we'll get back to you within 48 hours. Don't see a perfect role? Apply anyway — we're always looking for exceptional talent.
                 </p>
-              </motion.form>
-            )}
+
+                {/* Trust signals */}
+                <div className="space-y-4">
+                  {[
+                    { icon: CheckCircle2, text: "Response within 48 hours" },
+                    { icon: Users, text: "Interview with the team, not just HR" },
+                    { icon: Rocket, text: "Fast-tracked for experienced candidates" },
+                  ].map((item) => (
+                    <div key={item.text} className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                        <item.icon className="w-4 h-4 text-primary" />
+                      </div>
+                      <span className="text-sm text-foreground font-medium">{item.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Right: Form */}
+              <div>
+                <AnimatePresence mode="wait">
+                  {submitted ? (
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="bg-card border border-primary/20 rounded-3xl p-10 text-center"
+                    >
+                      <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                        <CheckCircle2 className="w-10 h-10 text-primary" />
+                      </div>
+                      <h3 className="text-2xl font-display font-bold text-foreground mb-3">Application Submitted!</h3>
+                      <p className="text-muted-foreground mb-8 max-w-md mx-auto">
+                        Thank you for your interest. Please complete the email in your mail client with your resume attached. Our team will review and get back to you soon.
+                      </p>
+                      <button
+                        onClick={() => {
+                          setSubmitted(false);
+                          setFormData({ fullName: "", email: "", phone: "", position: "", experience: "", message: "" });
+                          setResumeFile(null);
+                        }}
+                        className="text-sm text-primary font-semibold hover:underline"
+                      >
+                        Submit Another Application
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.form
+                      key="form"
+                      onSubmit={handleSubmit}
+                      initial={{ opacity: 0, x: 30 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      className="bg-card border border-border rounded-3xl p-8 md:p-10 space-y-5 shadow-xl shadow-primary/3"
+                    >
+                      {/* Name & Email */}
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+                            <User className="w-3.5 h-3.5 text-primary" />
+                            Full Name <span className="text-destructive">*</span>
+                          </label>
+                          <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="Your full name" required maxLength={100} className={inputClass} />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+                            <Mail className="w-3.5 h-3.5 text-primary" />
+                            Email <span className="text-destructive">*</span>
+                          </label>
+                          <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="you@example.com" required maxLength={255} className={inputClass} />
+                        </div>
+                      </div>
+
+                      {/* Phone & Position */}
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+                            <Phone className="w-3.5 h-3.5 text-primary" />
+                            Phone Number
+                          </label>
+                          <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 9876543210" maxLength={20} className={inputClass} />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+                            <Briefcase className="w-3.5 h-3.5 text-primary" />
+                            Position <span className="text-destructive">*</span>
+                          </label>
+                          <div className="relative">
+                            <select name="position" value={formData.position} onChange={handleChange} required className={`${inputClass} appearance-none pr-10`}>
+                              <option value="">Select a position</option>
+                              {openings.map((job) => (
+                                <option key={job.title} value={job.title}>{job.title}</option>
+                              ))}
+                              <option value="Other">Other</option>
+                            </select>
+                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Experience */}
+                      <div>
+                        <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+                          <GraduationCap className="w-3.5 h-3.5 text-primary" />
+                          Years of Experience
+                        </label>
+                        <div className="relative">
+                          <select name="experience" value={formData.experience} onChange={handleChange} className={`${inputClass} appearance-none pr-10`}>
+                            <option value="">Select experience level</option>
+                            <option value="0-1">0 – 1 years</option>
+                            <option value="1-3">1 – 3 years</option>
+                            <option value="3-5">3 – 5 years</option>
+                            <option value="5-8">5 – 8 years</option>
+                            <option value="8+">8+ years</option>
+                          </select>
+                          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                        </div>
+                      </div>
+
+                      {/* Resume Upload */}
+                      <div>
+                        <label className="text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+                          <FileText className="w-3.5 h-3.5 text-primary" />
+                          Upload Resume
+                        </label>
+                        <div
+                          onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
+                          onDragLeave={() => setDragActive(false)}
+                          onDrop={handleFileDrop}
+                          className={`relative rounded-2xl border-2 border-dashed p-8 text-center transition-all duration-300 cursor-pointer ${
+                            dragActive
+                              ? "border-primary bg-primary/5 scale-[1.01]"
+                              : resumeFile
+                              ? "border-primary/30 bg-primary/5"
+                              : "border-border hover:border-primary/30 hover:bg-primary/[0.02]"
+                          }`}
+                        >
+                          <input type="file" accept=".pdf,.doc,.docx" onChange={handleFileSelect} className="absolute inset-0 opacity-0 cursor-pointer" />
+                          {resumeFile ? (
+                            <div className="flex items-center justify-center gap-4">
+                              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                                <FileText className="w-6 h-6 text-primary" />
+                              </div>
+                              <div className="text-left">
+                                <p className="text-sm font-semibold text-foreground">{resumeFile.name}</p>
+                                <p className="text-xs text-muted-foreground">{(resumeFile.size / 1024).toFixed(0)} KB</p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); setResumeFile(null); }}
+                                className="ml-2 p-2 rounded-xl hover:bg-destructive/10 transition-colors"
+                              >
+                                <X className="w-4 h-4 text-destructive" />
+                              </button>
+                            </div>
+                          ) : (
+                            <>
+                              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                                <Upload className="w-6 h-6 text-primary" />
+                              </div>
+                              <p className="text-sm text-muted-foreground">
+                                <span className="text-primary font-semibold">Click to upload</span> or drag and drop
+                              </p>
+                              <p className="text-xs text-muted-foreground mt-1.5">PDF, DOC, DOCX — max 5MB</p>
+                            </>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Cover Letter */}
+                      <div>
+                        <label className="text-sm font-medium text-foreground mb-2 block">
+                          Cover Letter / Message
+                        </label>
+                        <textarea
+                          name="message"
+                          value={formData.message}
+                          onChange={handleChange}
+                          rows={4}
+                          maxLength={2000}
+                          placeholder="Tell us about yourself, your relevant experience, and why you'd like to join Solverines..."
+                          className={`${inputClass} resize-none`}
+                        />
+                      </div>
+
+                      {/* Submit */}
+                      <button
+                        type="submit"
+                        className="w-full bg-primary text-primary-foreground font-semibold py-4 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-primary/25 text-sm flex items-center justify-center gap-2"
+                      >
+                        Submit Application <ArrowRight className="w-4 h-4" />
+                      </button>
+                      <p className="text-xs text-muted-foreground text-center">
+                        Your application will be sent via email. Please attach your resume in the email that opens.
+                      </p>
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         </div>
       </section>
