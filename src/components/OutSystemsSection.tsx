@@ -194,7 +194,7 @@ const CertificationsCarousel = () => {
   );
 };
 
-
+const OutSystemsSection = () => {
   return (
     <section id="outsystems" className="py-24 relative">
       <div className="container mx-auto px-6">
