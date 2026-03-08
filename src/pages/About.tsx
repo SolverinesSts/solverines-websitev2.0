@@ -77,7 +77,7 @@ const AboutPage = () => {
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
               Engineering Digital Futures with{" "}
-              <span className="text-primary">Purpose & Precision</span>
+              <span className="gradient-text">Purpose & Precision</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
               We are a technology solutions company born from a passion for solving complex enterprise 
