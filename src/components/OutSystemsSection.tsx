@@ -1,42 +1,56 @@
 import { motion } from "framer-motion";
-import { Rocket, Users, DollarSign, Globe, Award, Star, MapPin, Calendar } from "lucide-react";
+import {
+  Rocket,
+  Users,
+  DollarSign,
+  Globe,
+  Award,
+  Star,
+  MapPin,
+  Calendar,
+  ExternalLink,
+  ChevronRight,
+  Shield,
+  Zap,
+} from "lucide-react";
 import { useEffect, useState, useRef, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import outsystemsHero from "@/assets/outsystems-hero.jpg";
+import { Link } from "react-router-dom";
 
 const features = [
   {
     icon: Rocket,
-    num: "01",
     title: "Accelerate Development",
-    description: "OutSystems' low-code platform significantly reduces development time with visual tools, pre-built templates, and reusable components.",
+    description:
+      "Significantly reduce development time with visual tools, pre-built templates, and reusable components.",
   },
   {
     icon: Users,
-    num: "02",
     title: "Enhance Collaboration",
-    description: "Promote collaboration between IT and business teams through intuitive, strategic guidance aligned with business goals.",
+    description:
+      "Promote collaboration between IT and business teams through intuitive, strategic guidance.",
   },
   {
     icon: DollarSign,
-    num: "03",
     title: "Optimize Costs",
-    description: "Reduce development and maintenance costs with low-code, maximizing ROI and minimizing time-to-market.",
+    description:
+      "Reduce development and maintenance costs with low-code, maximizing ROI and minimizing time-to-market.",
   },
   {
     icon: Globe,
-    num: "04",
     title: "Drive Digital Transformation",
-    description: "Strategic insights and innovative solutions tailored to your industry, streamlining operations and delivering exceptional experiences.",
+    description:
+      "Strategic insights and innovative solutions tailored to your industry for exceptional experiences.",
   },
 ];
 
 const stats = [
-  { label: "OutSystems Experts", value: 75 },
-  { label: "Projects Delivered", value: 27 },
-  { label: "Certifications", value: 187 },
-  { label: "Years Of OutSystems Experience", value: 12 },
+  { label: "OutSystems Experts", value: 75, suffix: "+" },
+  { label: "Projects Delivered", value: 27, suffix: "+" },
+  { label: "Certifications", value: 187, suffix: "" },
+  { label: "Years Experience", value: 12, suffix: "+" },
 ];
 
 const certifications = [
@@ -58,7 +72,7 @@ const certifications = [
   { name: "Platform Ops", count: 1, badge: "/badges/platform-ops.svg" },
 ];
 
-function AnimatedCounter({ target }: { target: number }) {
+function AnimatedCounter({ target, suffix = "+" }: { target: number; suffix?: string }) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const started = useRef(false);
@@ -85,138 +99,167 @@ function AnimatedCounter({ target }: { target: number }) {
     return () => observer.disconnect();
   }, [target]);
 
-  return <div ref={ref}>{count}+</div>;
+  return (
+    <div ref={ref}>
+      {count}
+      {suffix}
+    </div>
+  );
 }
+
+/* ─── Certifications Carousel ─── */
 const CertificationsCarousel = () => {
   const [emblaRef] = useEmblaCarousel(
     { loop: true, align: "start", dragFree: true },
     [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
-  // Duplicate for seamless infinite scroll feel
   const allCerts = [...certifications, ...certifications];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="mt-20"
-    >
-      {/* Header with big counter */}
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2 rounded-full text-sm font-semibold mb-6 border border-primary/20">
-          <Award className="w-4 h-4" />
-          OutSystems Certified Team
-        </div>
-        <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground mb-4">
-          Certified Expertise Across the{" "}
-          <span className="gradient-text">OutSystems Platform</span>
-        </h3>
-        <div className="flex items-center justify-center gap-3 mt-6">
-          <div className="font-display text-6xl sm:text-7xl font-bold text-primary">
-            <AnimatedCounter target={187} />
-          </div>
-          <div className="text-left">
-            <p className="text-foreground font-display font-semibold text-lg">Certifications</p>
-            <p className="text-muted-foreground text-sm">across 16 specializations</p>
-          </div>
-        </div>
-      </div>
+    <div className="relative mt-10">
+      {/* Fade edges */}
+      <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-      {/* Infinite scrolling ticker */}
-      <div className="relative">
-        {/* Fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-5">
-            {allCerts.map((cert, i) => (
-              <div
-                key={`${cert.name}-${i}`}
-                className="flex-[0_0_200px] min-w-0 group"
-              >
-                <div className="relative bg-card border border-border rounded-2xl p-5 h-full hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 text-center overflow-hidden">
-                  {/* Glow */}
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                  <div className="relative z-10">
-                    {/* Badge */}
-                    <div className="w-16 h-16 mx-auto mb-3 relative">
-                      <div className="absolute inset-0 bg-primary/5 rounded-full scale-[1.3] group-hover:bg-primary/10 transition-colors duration-300" />
-                      <img
-                        src={cert.badge}
-                        alt={cert.name}
-                        className="w-full h-full object-contain relative z-10 group-hover:scale-110 transition-transform duration-300 drop-shadow-md"
-                      />
-                    </div>
-
-                    {/* Count */}
-                    <div className="font-display text-2xl font-bold text-foreground mb-1">
-                      {cert.count}
-                    </div>
-
-                    {/* Name */}
-                    <p className="text-[11px] text-muted-foreground leading-snug font-medium">
-                      {cert.name}
-                    </p>
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-4">
+          {allCerts.map((cert, i) => (
+            <div key={`${cert.name}-${i}`} className="flex-[0_0_180px] min-w-0 group">
+              <div className="relative bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-5 h-full hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 text-center overflow-hidden">
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative z-10">
+                  <div className="w-14 h-14 mx-auto mb-3 relative">
+                    <div className="absolute inset-0 bg-primary/5 rounded-full scale-[1.4] group-hover:bg-primary/10 transition-colors duration-300" />
+                    <img
+                      src={cert.badge}
+                      alt={cert.name}
+                      className="w-full h-full object-contain relative z-10 group-hover:scale-110 transition-transform duration-300 drop-shadow-md"
+                    />
                   </div>
+                  <div className="font-display text-xl font-bold text-foreground">{cert.count}</div>
+                  <p className="text-[10px] text-muted-foreground leading-snug font-medium mt-0.5">
+                    {cert.name}
+                  </p>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
-
-      {/* Summary pills */}
-      <div className="flex flex-wrap justify-center gap-3 mt-10">
-        {certifications.slice(0, 6).map((cert) => (
-          <div
-            key={cert.name}
-            className="inline-flex items-center gap-2 bg-card border border-border rounded-full px-4 py-2 text-xs"
-          >
-            <img src={cert.badge} alt="" className="w-5 h-5 object-contain" />
-            <span className="text-muted-foreground font-medium">{cert.name}</span>
-            <span className="font-display font-bold text-foreground">{cert.count}</span>
-          </div>
-        ))}
-      </div>
-    </motion.div>
+    </div>
   );
 };
 
+/* ─── Main Section ─── */
 const OutSystemsSection = () => {
   return (
-    <section id="outsystems" className="py-24 relative">
-      <div className="container mx-auto px-6">
-        {/* Header with image */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+    <section id="outsystems" className="py-28 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.02] via-background to-primary/[0.02]" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary/[0.03] rounded-full blur-3xl -translate-y-1/2" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        {/* ── Hero Block ── */}
+        <div className="grid lg:grid-cols-2 gap-14 items-center mb-16">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-sm font-semibold text-primary uppercase tracking-widest">OutSystems</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-3 text-foreground">
+            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-5 border border-primary/20">
+              <Zap className="w-4 h-4" />
+              Official OutSystems Partner
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground leading-[1.1]">
               Enhance Your Low-Code{" "}
               <span className="gradient-text">Innovation</span>
             </h2>
-            <p className="text-muted-foreground leading-relaxed mt-6">
-              In today's fast-paced digital world, businesses need to innovate rapidly. OutSystems offers a revolutionary low-code platform that empowers organizations to develop, deploy, and manage applications quickly and efficiently.
+            <p className="text-muted-foreground leading-relaxed mt-6 text-lg">
+              In today's fast-paced digital world, businesses need to innovate rapidly. OutSystems offers
+              a revolutionary low-code platform that empowers organizations to develop, deploy, and manage
+              applications quickly and efficiently.
             </p>
+
+            {/* Partner badges inline */}
+            <div className="flex flex-wrap items-center gap-4 mt-8">
+              <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-2.5">
+                <Calendar className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-foreground">Since 2020</span>
+              </div>
+              <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-2.5">
+                <Star className="w-4 h-4 text-amber-500" />
+                <span className="text-sm font-medium text-foreground">4.7 / 5</span>
+                <span className="text-xs text-muted-foreground">(30 Reviews)</span>
+              </div>
+              <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-2.5">
+                <Shield className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-foreground">Silver Partner</span>
+              </div>
+              <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-2.5">
+                <MapPin className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-foreground">India • Singapore</span>
+              </div>
+            </div>
+
+            <div className="flex gap-4 mt-8">
+              <Link
+                to="/outsystems"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-display font-semibold text-sm hover:opacity-90 transition-opacity"
+              >
+                Explore OutSystems <ChevronRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="https://www.outsystems.com/partners/solverines-technology-solutions-pvt-ltd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-border bg-card text-foreground px-6 py-3 rounded-lg font-display font-semibold text-sm hover:bg-accent/10 transition-colors"
+              >
+                View Profile <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
           </motion.div>
+
+          {/* Image + Stats overlay */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden shadow-xl"
+            className="relative"
           >
-            <img src={outsystemsHero} alt="OutSystems partnership" className="w-full h-72 object-cover" />
+            <div className="rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border border-border">
+              <img
+                src={outsystemsHero}
+                alt="OutSystems partnership"
+                className="w-full h-80 object-cover"
+              />
+            </div>
+            {/* Floating stats card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="absolute -bottom-8 left-4 right-4 bg-card/95 backdrop-blur-md border border-border rounded-xl p-5 shadow-xl"
+            >
+              <div className="grid grid-cols-4 gap-4">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="text-center">
+                    <div className="font-display text-2xl sm:text-3xl font-bold text-primary">
+                      <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                    </div>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground mt-1 leading-tight">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-20">
+        {/* ── Features Grid ── */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16 mb-16">
           {features.map((f, i) => (
             <motion.div
               key={f.title}
@@ -224,68 +267,68 @@ const OutSystemsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-card rounded-xl border border-border p-7 flex gap-5 hover:shadow-lg hover:shadow-primary/5 transition-all duration-500"
+              className="group bg-card/80 backdrop-blur-sm rounded-2xl border border-border p-6 hover:shadow-xl hover:shadow-primary/5 hover:border-primary/20 transition-all duration-500 text-center"
             >
-              <div className="flex-shrink-0">
-                <span className="font-display text-3xl font-bold text-primary/30">{f.num}</span>
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
+                <f.icon className="w-6 h-6 text-primary" />
               </div>
-              <div>
-                <h3 className="font-display font-semibold text-lg mb-2 text-foreground">{f.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{f.description}</p>
-              </div>
+              <h3 className="font-display font-bold text-base mb-2 text-foreground">{f.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{f.description}</p>
             </motion.div>
           ))}
         </div>
 
-        {/* Stats */}
+        {/* ── Certifications ── */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-primary rounded-2xl p-10"
+          className="relative bg-gradient-to-br from-primary/[0.04] via-background to-accent/[0.04] rounded-3xl border border-border p-8 sm:p-12 overflow-hidden"
         >
-          <h3 className="font-display font-bold text-2xl text-center mb-10 text-primary-foreground">
-            Why Solverines for OutSystems?
-          </h3>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="font-display text-4xl lg:text-5xl font-bold text-primary-foreground">
-                  <AnimatedCounter target={stat.value} />
+          {/* Dot pattern */}
+          <div
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 1px 1px, hsl(var(--primary)) 1px, transparent 0)",
+              backgroundSize: "20px 20px",
+            }}
+          />
+
+          <div className="relative z-10">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-2">
+              <div>
+                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs font-semibold mb-3 border border-primary/20">
+                  <Award className="w-3.5 h-3.5" />
+                  Certified Team
                 </div>
-                <p className="text-primary-foreground/70 text-sm mt-2">{stat.label}</p>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
+                  <span className="gradient-text">187</span> Certifications
+                </h3>
+                <p className="text-muted-foreground text-sm mt-1">
+                  across 16 specializations on the OutSystems platform
+                </p>
               </div>
-            ))}
+
+              {/* Top 3 highlight badges */}
+              <div className="flex items-center gap-3">
+                {certifications.slice(0, 3).map((cert) => (
+                  <div
+                    key={cert.name}
+                    className="w-16 h-16 bg-card border border-border rounded-xl p-2 shadow-sm"
+                  >
+                    <img src={cert.badge} alt={cert.name} className="w-full h-full object-contain" />
+                  </div>
+                ))}
+                <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center">
+                  <span className="text-primary font-display font-bold text-sm">+13</span>
+                </div>
+              </div>
+            </div>
+
+            <CertificationsCarousel />
           </div>
         </motion.div>
-
-        {/* Partner Info Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-12 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground"
-        >
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-primary" />
-            <span>Partner Since 2020</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-primary" />
-            <span>India • Singapore</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Star className="w-4 h-4 text-primary" />
-            <span>4.7 / 5 Rating (30 Reviews)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Award className="w-4 h-4 text-primary" />
-            <span>Silver Partner • Authorized Sales & Delivery</span>
-          </div>
-        </motion.div>
-
-        {/* Certifications Showcase */}
-        <CertificationsCarousel />
       </div>
     </section>
   );
