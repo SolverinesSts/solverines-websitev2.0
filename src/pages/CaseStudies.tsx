@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Filter, Building2, Truck, Shield, Factory } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AgenticSolutionsSection from "@/components/AgenticSolutionsSection";
 
 import caseAutomotive from "@/assets/case-automotive.jpg";
 import caseLogistics from "@/assets/case-logistics.jpg";
@@ -432,6 +433,7 @@ const CaseStudiesPage = () => {
         </div>
       </section>
 
+      <AgenticSolutionsSection />
       <Footer />
     </div>
   );
