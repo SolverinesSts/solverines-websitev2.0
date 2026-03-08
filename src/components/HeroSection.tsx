@@ -8,7 +8,7 @@ import banner2 from "@/assets/banner-2.jpg";
 import banner3 from "@/assets/banner-3.jpg";
 import banner4 from "@/assets/banner-4.jpg";
 
-const SLIDE_DURATION = 6000;
+const SLIDE_DURATION = 10000;
 
 const slides = [
   {
@@ -104,7 +104,7 @@ const HeroSection = () => {
                 alt=""
                 initial={{ scale: 1.15 }}
                 animate={{ scale: i === selectedIndex ? 1.02 : 1.15 }}
-                transition={{ duration: 6, ease: "linear" }}
+                transition={{ duration: 10, ease: "linear" }}
                 className="absolute inset-0 w-full h-full object-cover"
               />
               {/* Dark overlay */}
