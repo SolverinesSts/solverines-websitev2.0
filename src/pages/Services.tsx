@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users, ArrowRight, ArrowLeft, UserCheck, Clock, Layers, Handshake, CheckCircle2 } from "lucide-react";
+import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users, ArrowRight, ArrowLeft, UserCheck, Clock, Layers, Handshake, CheckCircle2, ChevronRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import servicesLowcode from "@/assets/services-lowcode.jpg";
@@ -107,7 +108,47 @@ const services = [
   },
 ];
 
+const engagementModels = [
+  {
+    icon: Layers,
+    title: "Project-Based",
+    tagline: "Defined Scope. Predictable Outcomes.",
+    description: "Fixed-scope engagements with defined deliverables, timelines, and budgets — ideal for well-defined projects with clear requirements. We take full ownership from discovery to deployment.",
+    features: ["Fixed scope & budget", "Defined milestones", "End-to-end delivery", "Risk-free engagement"],
+    bestFor: "Well-defined projects with clear requirements and timelines.",
+    color: "primary" as const,
+  },
+  {
+    icon: UserCheck,
+    title: "Dedicated Team",
+    tagline: "Your Team. Our Talent.",
+    description: "A dedicated team of developers, architects, and QA professionals working exclusively on your project as an extension of your in-house team. Scale up or down as needed.",
+    features: ["Full-time resources", "Seamless collaboration", "Scalable team size", "Knowledge retention"],
+    bestFor: "Long-term projects needing consistent, skilled resources.",
+    color: "teal" as const,
+  },
+  {
+    icon: Clock,
+    title: "Time & Material",
+    tagline: "Agile Flexibility. Transparent Billing.",
+    description: "Pay for the actual time and resources used — perfect for evolving projects where requirements may change or expand. Full transparency with detailed time tracking and reporting.",
+    features: ["Flexible scope", "Transparent billing", "Agile adaptability", "Quick ramp-up"],
+    bestFor: "Agile projects with evolving or unclear requirements.",
+    color: "amber" as const,
+  },
+  {
+    icon: Handshake,
+    title: "Managed Services",
+    tagline: "Always On. Always Optimizing.",
+    description: "Ongoing support, maintenance, and optimization of your applications and platforms. We ensure peak performance, security updates, and continuous improvement with SLA-backed delivery.",
+    features: ["24/7 support", "Proactive monitoring", "Continuous optimization", "SLA-backed delivery"],
+    bestFor: "Post-launch support, maintenance, and platform operations.",
+    color: "accent" as const,
+  },
+];
+
 const ServicesPage = () => {
+  const [activeModel, setActiveModel] = useState(0);
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -198,205 +239,173 @@ const ServicesPage = () => {
 
       {/* Engagement Models */}
       <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/40 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-secondary/20" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/3 rounded-full blur-[200px]" />
 
-        <div className="relative z-10">
+        <div className="container mx-auto px-6 relative z-10">
           {/* Header */}
-          <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-20"
-            >
-              <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider bg-primary-muted px-4 py-1.5 rounded-full mb-4">
-                How We Work
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mt-3">
-                Engagement <span className="gradient-text">Models</span>
-              </h2>
-              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
-                Flexible engagement models designed to match your project needs, timeline, and business goals.
-              </p>
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider bg-primary-muted px-4 py-1.5 rounded-full mb-4">
+              How We Work
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mt-3">
+              Engagement <span className="gradient-text">Models</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
+              Flexible engagement models designed to match your project needs, timeline, and business goals.
+            </p>
+          </motion.div>
 
-          {/* Bento-style models */}
-          <div className="container mx-auto px-6">
-            <div className="max-w-6xl mx-auto space-y-6">
+          {/* Interactive selector */}
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-[340px_1fr] gap-8 items-start">
 
-              {/* Row 1: Two large cards */}
-              <div className="grid md:grid-cols-2 gap-6">
-                {/* Project-Based — tall hero card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  className="group relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-primary p-[1px] min-h-[360px]"
-                >
-                  <div className="relative h-full rounded-[calc(1.5rem-1px)] bg-gradient-to-br from-primary/95 to-primary-dark p-8 md:p-10 flex flex-col justify-between overflow-hidden">
-                    {/* Background pattern */}
-                    <div className="absolute inset-0 opacity-10">
-                      <div className="absolute top-8 right-8 w-48 h-48 border border-primary-foreground/20 rounded-full" />
-                      <div className="absolute top-16 right-16 w-32 h-32 border border-primary-foreground/15 rounded-full" />
-                      <div className="absolute -bottom-10 -left-10 w-64 h-64 border border-primary-foreground/10 rounded-full" />
-                    </div>
+              {/* Left: Selector tabs */}
+              <div className="space-y-3">
+                {engagementModels.map((model, i) => {
+                  const isActive = activeModel === i;
+                  const colorMap = {
+                    primary: { activeBg: "bg-primary", activeText: "text-primary-foreground", hoverBorder: "hover:border-primary/30", iconBg: "bg-primary/15", iconColor: "text-primary" },
+                    teal: { activeBg: "bg-teal", activeText: "text-teal-foreground", hoverBorder: "hover:border-teal/30", iconBg: "bg-teal/15", iconColor: "text-teal" },
+                    amber: { activeBg: "bg-amber", activeText: "text-amber-foreground", hoverBorder: "hover:border-amber/30", iconBg: "bg-amber/15", iconColor: "text-amber" },
+                    accent: { activeBg: "bg-accent", activeText: "text-accent-foreground", hoverBorder: "hover:border-accent/30", iconBg: "bg-accent/15", iconColor: "text-accent" },
+                  };
+                  const c = colorMap[model.color];
 
-                    <div className="relative">
-                      <span className="text-8xl font-display font-bold text-primary-foreground/10 absolute -top-4 -left-2 select-none">01</span>
-                      <div className="relative pt-10">
-                        <div className="w-14 h-14 rounded-2xl bg-primary-foreground/15 backdrop-blur-sm flex items-center justify-center mb-5">
-                          <Layers className="w-7 h-7 text-primary-foreground" />
+                  return (
+                    <motion.button
+                      key={model.title}
+                      onClick={() => setActiveModel(i)}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.08 }}
+                      className={`w-full text-left rounded-2xl p-5 transition-all duration-400 border relative overflow-hidden ${
+                        isActive
+                          ? `${c.activeBg} border-transparent shadow-xl`
+                          : `bg-card border-border ${c.hoverBorder} hover:shadow-md`
+                      }`}
+                    >
+                      {/* Active indicator line */}
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeIndicator"
+                          className="absolute left-0 top-0 bottom-0 w-1.5 bg-background/30 rounded-l-2xl"
+                          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                        />
+                      )}
+
+                      <div className="flex items-center gap-4">
+                        <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          isActive ? "bg-white/20" : c.iconBg
+                        }`}>
+                          <model.icon className={`w-5 h-5 ${isActive ? c.activeText : c.iconColor}`} />
                         </div>
-                        <h3 className="font-display font-bold text-2xl md:text-3xl text-primary-foreground mb-2">
-                          Project-Based
-                        </h3>
-                        <p className="text-primary-foreground/60 text-xs font-semibold uppercase tracking-wider mb-4">
-                          Defined Scope. Predictable Outcomes.
-                        </p>
-                        <p className="text-primary-foreground/80 text-sm leading-relaxed max-w-md">
-                          Fixed-scope engagements with defined deliverables, timelines, and budgets — ideal for well-defined projects with clear requirements.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="relative flex flex-wrap gap-2 mt-6">
-                      {["Fixed scope & budget", "Defined milestones", "End-to-end delivery", "Risk-free engagement"].map((f) => (
-                        <span key={f} className="inline-flex items-center gap-1.5 bg-primary-foreground/10 backdrop-blur-sm text-primary-foreground text-xs font-medium px-3 py-1.5 rounded-full border border-primary-foreground/10">
-                          <CheckCircle2 className="w-3 h-3" />
-                          {f}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Dedicated Team — glass card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
-                  className="group relative rounded-3xl overflow-hidden bg-gradient-to-br from-teal/20 to-teal/5 border border-teal/20 min-h-[360px] hover:border-teal/40 transition-all duration-500 hover:shadow-2xl hover:shadow-teal/10"
-                >
-                  <div className="relative h-full p-8 md:p-10 flex flex-col justify-between">
-                    {/* Glow */}
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-teal/10 rounded-full blur-[80px] group-hover:bg-teal/15 transition-colors duration-700" />
-
-                    <div className="relative">
-                      <span className="text-8xl font-display font-bold text-teal/[0.07] absolute -top-4 -left-2 select-none group-hover:text-teal/[0.12] transition-colors duration-500">02</span>
-                      <div className="relative pt-10">
-                        <div className="w-14 h-14 rounded-2xl bg-teal/15 flex items-center justify-center mb-5 group-hover:bg-teal/20 transition-colors">
-                          <UserCheck className="w-7 h-7 text-teal" />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between">
+                            <h3 className={`font-display font-bold text-base ${isActive ? c.activeText : "text-foreground"}`}>
+                              {model.title}
+                            </h3>
+                            <ChevronRight className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
+                              isActive ? `${c.activeText} rotate-0` : "text-muted-foreground -rotate-0"
+                            }`} />
+                          </div>
+                          <p className={`text-xs mt-0.5 ${isActive ? `${c.activeText}/70` : "text-muted-foreground"}`}>
+                            {model.tagline}
+                          </p>
                         </div>
-                        <h3 className="font-display font-bold text-2xl md:text-3xl text-foreground mb-2 group-hover:text-teal transition-colors">
-                          Dedicated Team
-                        </h3>
-                        <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mb-4">
-                          Your Team. Our Talent.
-                        </p>
-                        <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-                          A dedicated team of developers, architects, and QA professionals working exclusively on your project as an extension of your team.
-                        </p>
                       </div>
-                    </div>
-
-                    <div className="relative flex flex-wrap gap-2 mt-6">
-                      {["Full-time resources", "Seamless collaboration", "Scalable team size", "Knowledge retention"].map((f) => (
-                        <span key={f} className="inline-flex items-center gap-1.5 bg-teal/8 text-foreground text-xs font-medium px-3 py-1.5 rounded-full border border-teal/15">
-                          <CheckCircle2 className="w-3 h-3 text-teal" />
-                          {f}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
+                    </motion.button>
+                  );
+                })}
               </div>
 
-              {/* Row 2: Two cards */}
-              <div className="grid md:grid-cols-5 gap-6">
-                {/* Time & Material — wider */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 }}
-                  className="md:col-span-3 group relative rounded-3xl overflow-hidden bg-card border border-border hover:border-amber/30 transition-all duration-500 hover:shadow-2xl hover:shadow-amber/10"
-                >
-                  <div className="relative p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-8">
-                    {/* Decorative */}
-                    <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-amber/8 rounded-full blur-[60px] group-hover:bg-amber/15 transition-colors duration-700" />
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber via-amber-light to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              {/* Right: Detail panel */}
+              <div className="relative min-h-[420px]">
+                <AnimatePresence mode="wait">
+                  {engagementModels.map((model, i) => {
+                    if (i !== activeModel) return null;
+                    const colorMap = {
+                      primary: { border: "border-primary/20", glow: "bg-primary/8", tag: "bg-primary/10 text-primary border-primary/15", check: "text-primary", accent: "bg-primary" },
+                      teal: { border: "border-teal/20", glow: "bg-teal/8", tag: "bg-teal/10 text-teal border-teal/15", check: "text-teal", accent: "bg-teal" },
+                      amber: { border: "border-amber/20", glow: "bg-amber/8", tag: "bg-amber/10 text-amber border-amber/15", check: "text-amber", accent: "bg-amber" },
+                      accent: { border: "border-accent/20", glow: "bg-accent/8", tag: "bg-accent/10 text-accent border-accent/15", check: "text-accent", accent: "bg-accent" },
+                    };
+                    const c = colorMap[model.color];
 
-                    <div className="relative flex-1">
-                      <div className="flex items-center gap-4 mb-4">
-                        <div className="w-14 h-14 rounded-2xl bg-amber/15 flex items-center justify-center group-hover:bg-amber/20 transition-colors">
-                          <Clock className="w-7 h-7 text-amber" />
-                        </div>
-                        <span className="text-6xl font-display font-bold text-amber/[0.08] select-none group-hover:text-amber/[0.15] transition-colors duration-500">03</span>
-                      </div>
-                      <h3 className="font-display font-bold text-2xl text-foreground mb-1 group-hover:text-amber transition-colors">
-                        Time & Material
-                      </h3>
-                      <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mb-3">
-                        Agile Flexibility. Transparent Billing.
-                      </p>
-                      <p className="text-muted-foreground text-sm leading-relaxed max-w-lg">
-                        Pay for the actual time and resources used — perfect for evolving projects where requirements may change or expand over time.
-                      </p>
-                    </div>
+                    return (
+                      <motion.div
+                        key={model.title}
+                        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                        transition={{ duration: 0.4, ease: "easeOut" }}
+                        className={`bg-card border ${c.border} rounded-3xl p-8 md:p-10 relative overflow-hidden`}
+                      >
+                        {/* Background glow */}
+                        <div className={`absolute -top-20 -right-20 w-60 h-60 ${c.glow} rounded-full blur-[80px]`} />
+                        <div className={`absolute -bottom-16 -left-16 w-40 h-40 ${c.glow} rounded-full blur-[60px] opacity-50`} />
 
-                    <div className="relative md:w-56 shrink-0 space-y-2.5">
-                      {["Flexible scope", "Transparent billing", "Agile adaptability", "Quick ramp-up"].map((f) => (
-                        <div key={f} className="flex items-center gap-2.5 bg-amber/5 rounded-lg px-3 py-2 border border-amber/10">
-                          <CheckCircle2 className="w-4 h-4 text-amber shrink-0" />
-                          <span className="text-sm text-foreground font-medium">{f}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Managed Services — compact tall */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="md:col-span-2 group relative rounded-3xl overflow-hidden border border-border bg-gradient-to-b from-accent/8 to-card hover:border-accent/30 transition-all duration-500 hover:shadow-2xl hover:shadow-accent/10"
-                >
-                  <div className="relative p-8 md:p-10 h-full flex flex-col">
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent via-primary-light to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-accent/10 rounded-full blur-[50px] group-hover:bg-accent/20 transition-colors duration-700" />
-
-                    <span className="text-7xl font-display font-bold text-accent/[0.06] select-none absolute top-4 right-6 group-hover:text-accent/[0.12] transition-colors duration-500">04</span>
-
-                    <div className="relative flex-1">
-                      <div className="w-14 h-14 rounded-2xl bg-accent/15 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-                        <Handshake className="w-7 h-7 text-accent" />
-                      </div>
-                      <h3 className="font-display font-bold text-2xl text-foreground mb-1 group-hover:text-accent transition-colors">
-                        Managed Services
-                      </h3>
-                      <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mb-3">
-                        Always On. Always Optimizing.
-                      </p>
-                      <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                        Ongoing support, maintenance, and optimization ensuring peak performance and continuous improvement.
-                      </p>
-                    </div>
-
-                    <div className="relative flex flex-wrap gap-2">
-                      {["24/7 support", "Proactive monitoring", "Continuous optimization", "SLA-backed"].map((f) => (
-                        <span key={f} className="inline-flex items-center gap-1.5 bg-accent/8 text-foreground text-xs font-medium px-3 py-1.5 rounded-full border border-accent/15">
-                          <CheckCircle2 className="w-3 h-3 text-accent" />
-                          {f}
+                        {/* Number */}
+                        <span className="absolute top-6 right-8 text-[7rem] font-display font-bold text-foreground/[0.03] select-none leading-none">
+                          0{i + 1}
                         </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
+
+                        <div className="relative">
+                          {/* Title area */}
+                          <div className="mb-6">
+                            <h3 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-2">
+                              {model.title}
+                            </h3>
+                            <p className="text-muted-foreground text-sm font-semibold uppercase tracking-wider">
+                              {model.tagline}
+                            </p>
+                          </div>
+
+                          {/* Description */}
+                          <p className="text-muted-foreground leading-relaxed mb-8 max-w-xl text-[15px]">
+                            {model.description}
+                          </p>
+
+                          {/* Features grid */}
+                          <div className="grid sm:grid-cols-2 gap-3 mb-8">
+                            {model.features.map((f, fi) => (
+                              <motion.div
+                                key={f}
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 0.15 + fi * 0.06 }}
+                                className={`flex items-center gap-3 ${c.tag} rounded-xl px-4 py-3 border`}
+                              >
+                                <CheckCircle2 className={`w-4.5 h-4.5 shrink-0 ${c.check}`} />
+                                <span className="text-sm font-semibold">{f}</span>
+                              </motion.div>
+                            ))}
+                          </div>
+
+                          {/* Best for + CTA */}
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-border/60">
+                            <div>
+                              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Best For</span>
+                              <p className="text-sm text-foreground font-medium mt-1">{model.bestFor}</p>
+                            </div>
+                            <Link
+                              to="/contact"
+                              className={`inline-flex items-center gap-2 ${c.accent} text-white text-sm font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity shadow-lg shrink-0`}
+                            >
+                              Get Started <ArrowRight className="w-4 h-4" />
+                            </Link>
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </AnimatePresence>
               </div>
             </div>
 
