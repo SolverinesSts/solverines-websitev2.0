@@ -8,7 +8,7 @@ import banner2 from "@/assets/banner-2.jpg";
 import banner3 from "@/assets/banner-3.jpg";
 import banner4 from "@/assets/banner-4.jpg";
 
-const SLIDE_DURATION = 6000;
+const SLIDE_DURATION = 10000;
 
 const slides = [
   {
