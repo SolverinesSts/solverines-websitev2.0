@@ -61,7 +61,7 @@ const ServicesSection = () => {
             We Combine Logic, Creativity &{" "}
             <span className="gradient-text">Curiosity</span>
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mt-4 leading-relaxed">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-full mt-4 leading-relaxed">
             From consulting to implementation and support, our comprehensive suite of services ensures a seamless journey from concept to deployment and beyond.
           </p>
         </motion.div>
