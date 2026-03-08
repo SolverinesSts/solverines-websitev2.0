@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import solverineLogo from "@/assets/solverines-logo.png";
+import solverineLogoWhite from "@/assets/solverines-logo-white.png";
 
 const navLinks = [
   { label: "Home", href: "/", isRoute: true },
@@ -87,11 +88,9 @@ const Navbar = () => {
                 {/* Logo */}
                 <Link to="/" className="flex items-center group shrink-0">
                   <img
-                    src={solverineLogo}
+                    src={isOverDarkHero ? solverineLogoWhite : solverineLogo}
                     alt="Solverines"
-                    className={`h-8 transition-all duration-300 group-hover:scale-105 ${
-                      isOverDarkHero ? "brightness-0 invert" : ""
-                    }`}
+                    className="h-8 transition-all duration-300 group-hover:scale-105"
                   />
                 </Link>
 
