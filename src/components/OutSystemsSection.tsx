@@ -158,6 +158,70 @@ const OutSystemsSection = () => {
             ))}
           </div>
         </motion.div>
+
+        {/* Partner Info Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-12 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground"
+        >
+          <div className="flex items-center gap-2">
+            <Calendar className="w-4 h-4 text-primary" />
+            <span>Partner Since 2020</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-primary" />
+            <span>India • Singapore</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Star className="w-4 h-4 text-primary" />
+            <span>4.7 / 5 Rating (30 Reviews)</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Award className="w-4 h-4 text-primary" />
+            <span>Silver Partner • Authorized Sales & Delivery</span>
+          </div>
+        </motion.div>
+
+        {/* Certifications Breakdown */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16"
+        >
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border border-primary/20">
+              <Award className="w-4 h-4" />
+              187 Certifications
+            </div>
+            <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
+              Certified Expertise Across the{" "}
+              <span className="gradient-text">OutSystems Platform</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {certifications.map((cert, i) => (
+              <motion.div
+                key={cert.name}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.04 }}
+                className="group relative bg-card border border-border rounded-xl p-5 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden"
+              >
+                {/* Subtle gradient bar at top */}
+                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${cert.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
+                <div className="font-display text-3xl font-bold text-foreground mb-1">
+                  {cert.count}
+                </div>
+                <p className="text-xs text-muted-foreground leading-snug">{cert.name}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
