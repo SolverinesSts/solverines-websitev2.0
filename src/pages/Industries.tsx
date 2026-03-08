@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import heroImg from "@/assets/banner-4.jpg";
 import { Link } from "react-router-dom";
 import {
   Factory,
