@@ -363,7 +363,7 @@ const AboutPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Leadership <span classNgradient-tame="gradient-texts</span>
+              Leadership <span className="gradient-text">Strengths</span>
             </h2>
           </motion.div>
 

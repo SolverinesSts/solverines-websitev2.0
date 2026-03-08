@@ -391,7 +391,7 @@ const IndustriesPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              All <span classNamgrae="gradient-textndustries</span> at a Glance
+              All <span className="gradient-text">Industries</span> at a Glance
             </h2>
           </motion.div>
 
