@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users, ArrowRight, ArrowLeft } from "lucide-react";
+import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users, ArrowRight, ArrowLeft, UserCheck, Clock, Layers, Handshake } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import servicesLowcode from "@/assets/services-lowcode.jpg";
@@ -190,6 +190,104 @@ const ServicesPage = () => {
                     />
                   </div>
                 </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Engagement Models */}
+      <section className="py-20 bg-secondary/30">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <span className="text-sm font-semibold text-primary uppercase tracking-wider">How We Work</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground mt-3">
+              Engagement <span className="text-primary">Models</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
+              Flexible engagement models designed to match your project needs, timeline, and business goals.
+            </p>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {[
+              {
+                icon: Layers,
+                title: "Project-Based",
+                description: "Fixed-scope engagements with defined deliverables, timelines, and budgets — ideal for well-defined projects with clear requirements.",
+                features: ["Fixed scope & budget", "Defined milestones", "End-to-end delivery"],
+                color: "primary",
+              },
+              {
+                icon: UserCheck,
+                title: "Dedicated Team",
+                description: "A dedicated team of developers, architects, and QA professionals working exclusively on your project as an extension of your team.",
+                features: ["Full-time resources", "Seamless collaboration", "Scalable team size"],
+                color: "teal",
+              },
+              {
+                icon: Clock,
+                title: "Time & Material",
+                description: "Pay for the actual time and resources used — perfect for evolving projects where requirements may change or expand over time.",
+                features: ["Flexible scope", "Transparent billing", "Agile adaptability"],
+                color: "amber",
+              },
+              {
+                icon: Handshake,
+                title: "Managed Services",
+                description: "Ongoing support, maintenance, and optimization of your applications and platforms, ensuring peak performance and continuous improvement.",
+                features: ["24/7 support", "Proactive monitoring", "Continuous optimization"],
+                color: "primary",
+              },
+            ].map((model, i) => (
+              <motion.div
+                key={model.title}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-card border border-border rounded-2xl p-7 group hover:shadow-xl hover:shadow-primary/5 hover:border-primary/20 transition-all duration-500 flex flex-col"
+              >
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-colors ${
+                  model.color === "teal"
+                    ? "bg-teal-muted group-hover:bg-teal/10"
+                    : model.color === "amber"
+                    ? "bg-amber-muted group-hover:bg-amber/10"
+                    : "bg-primary-muted group-hover:bg-primary/15"
+                }`}>
+                  <model.icon className={`w-6 h-6 ${
+                    model.color === "teal"
+                      ? "text-teal"
+                      : model.color === "amber"
+                      ? "text-amber"
+                      : "text-primary"
+                  }`} />
+                </div>
+                <h3 className="font-display font-bold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
+                  {model.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
+                  {model.description}
+                </p>
+                <ul className="space-y-2 pt-4 border-t border-border">
+                  {model.features.map((f) => (
+                    <li key={f} className="flex items-center gap-2 text-sm text-foreground">
+                      <div className={`w-1.5 h-1.5 rounded-full ${
+                        model.color === "teal"
+                          ? "bg-teal"
+                          : model.color === "amber"
+                          ? "bg-amber"
+                          : "bg-primary"
+                      }`} />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
           </div>
