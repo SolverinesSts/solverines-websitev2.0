@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin, Send, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import contactHero from "@/assets/banner-1.jpg";
+import contactHero from "@/assets/hero-contact.jpg";
 
 const ContactPage = () => {
   const [submitted, setSubmitted] = useState(false);
