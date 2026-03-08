@@ -22,6 +22,8 @@ const Navbar = () => {
 
   // Detect if we're on the homepage (dark hero)
   const isHomepage = location.pathname === "/";
+  // Non-homepage pages always use the sticky scrolled style
+  const effectiveScrolled = isHomepage ? scrolled : true;
   // When not scrolled on homepage, use light text for dark hero
   const isOverDarkHero = isHomepage && !scrolled;
 
@@ -48,29 +50,27 @@ const Navbar = () => {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 left-0 right-0 z-50"
       >
-        <div className={`transition-all duration-500 ${scrolled ? "pt-0" : "pt-3"}`}>
+        <div className={`transition-all duration-500 ${effectiveScrolled ? "pt-0" : "pt-3"}`}>
           <div
             className={`mx-auto transition-all duration-500 ${
-              scrolled
+              effectiveScrolled
                 ? "max-w-full shadow-xl shadow-primary/[0.04] border-b border-white/[0.08]"
                 : "max-w-[1360px] mx-4 lg:mx-auto rounded-2xl border shadow-2xl"
             } ${
-              scrolled
+              effectiveScrolled
                 ? "bg-background/80 backdrop-blur-2xl"
                 : isOverDarkHero
                 ? "bg-white/[0.08] backdrop-blur-2xl border-white/[0.12] shadow-black/10"
                 : "bg-background/80 backdrop-blur-2xl border-border/40 shadow-foreground/[0.04]"
             }`}
             style={{
-              ...(scrolled
+              ...(effectiveScrolled
                 ? { backdropFilter: "blur(24px) saturate(180%)" }
                 : { backdropFilter: "blur(20px) saturate(180%)" }),
             }}
           >
             {/* Glossy shine overlay */}
-            <div className={`absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden ${
-              scrolled ? "" : ""
-            }`}>
+            <div className="absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden">
               <div className={`absolute inset-x-0 top-0 h-[1px] ${
                 isOverDarkHero
                   ? "bg-gradient-to-r from-transparent via-white/25 to-transparent"
