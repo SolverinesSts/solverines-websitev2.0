@@ -84,21 +84,34 @@ const Navbar = () => {
               <img src={solverineLogo} alt="Solverines" className="h-9" />
             </Link>
 
-            {/* Desktop links — flat, minimal */}
+            {/* Desktop links — flat with animated underline */}
             <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => {
                 const active = isActive(link);
-                const cls = `text-[13px] tracking-wide uppercase font-semibold transition-colors duration-200 ${
+                const cls = `relative text-[13px] tracking-wide uppercase font-semibold transition-colors duration-200 py-1 ${
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`;
 
+                const inner = (
+                  <>
+                    {link.label}
+                    {active && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute -bottom-1 left-0 right-0 h-[2px] bg-primary rounded-full"
+                        transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                      />
+                    )}
+                  </>
+                );
+
                 return link.isRoute ? (
                   <Link key={link.label} to={link.href} className={cls}>
-                    {link.label}
+                    {inner}
                   </Link>
                 ) : (
                   <a key={link.label} href={link.href} className={cls}>
-                    {link.label}
+                    {inner}
                   </a>
                 );
               })}
