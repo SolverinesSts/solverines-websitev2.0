@@ -89,8 +89,8 @@ function AnimatedCounter({ target }: { target: number }) {
 }
 const CertificationsCarousel = () => {
   const [emblaRef] = useEmblaCarousel(
-    { loop: true, align: "start", dragFree: true },
-    [Autoplay({ delay: 0, stopOnInteraction: false, stopOnMouseEnter: true })]
+    { loop: true, align: "start", dragFree: true, speed: 3 },
+    [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
   // Duplicate for seamless infinite scroll feel
