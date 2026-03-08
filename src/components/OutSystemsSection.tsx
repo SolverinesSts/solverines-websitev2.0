@@ -89,7 +89,7 @@ function AnimatedCounter({ target }: { target: number }) {
 }
 const CertificationsCarousel = () => {
   const [emblaRef] = useEmblaCarousel(
-    { loop: true, align: "start", dragFree: true, speed: 3 },
+    { loop: true, align: "start", dragFree: true },
     [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
