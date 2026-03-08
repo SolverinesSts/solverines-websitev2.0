@@ -88,107 +88,99 @@ function AnimatedCounter({ target }: { target: number }) {
   return <div ref={ref}>{count}+</div>;
 }
 const CertificationsCarousel = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: "start", slidesToScroll: 1, dragFree: true },
-    [Autoplay({ delay: 2500, stopOnInteraction: false, stopOnMouseEnter: true })]
+  const [emblaRef] = useEmblaCarousel(
+    { loop: true, align: "start", dragFree: true },
+    [Autoplay({ delay: 0, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
-  const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    emblaApi.on("select", onSelect);
-    return () => { emblaApi.off("select", onSelect); };
-  }, [emblaApi, onSelect]);
-
-  // Split certs into groups of 4 for each slide
-  const slides: (typeof certifications)[] = [];
-  for (let i = 0; i < certifications.length; i += 4) {
-    slides.push(certifications.slice(i, i + 4));
-  }
+  // Duplicate for seamless infinite scroll feel
+  const allCerts = [...certifications, ...certifications];
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="mt-16"
+      className="mt-20"
     >
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2 rounded-full text-sm font-semibold mb-4 border border-primary/20">
+      {/* Header with big counter */}
+      <div className="text-center mb-12">
+        <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2 rounded-full text-sm font-semibold mb-6 border border-primary/20">
           <Award className="w-4 h-4" />
-          187 Certifications
+          OutSystems Certified Team
         </div>
-        <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
+        <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground mb-4">
           Certified Expertise Across the{" "}
           <span className="gradient-text">OutSystems Platform</span>
         </h3>
+        <div className="flex items-center justify-center gap-3 mt-6">
+          <div className="font-display text-6xl sm:text-7xl font-bold text-primary">
+            <AnimatedCounter target={187} />
+          </div>
+          <div className="text-left">
+            <p className="text-foreground font-display font-semibold text-lg">Certifications</p>
+            <p className="text-muted-foreground text-sm">across 16 specializations</p>
+          </div>
+        </div>
       </div>
 
-      {/* Carousel */}
+      {/* Infinite scrolling ticker */}
       <div className="relative">
+        {/* Fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+
         <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex">
-            {slides.map((group, slideIdx) => (
+          <div className="flex gap-5">
+            {allCerts.map((cert, i) => (
               <div
-                key={slideIdx}
-                className="flex-[0_0_100%] min-w-0 grid grid-cols-2 lg:grid-cols-4 gap-5 px-1"
+                key={`${cert.name}-${i}`}
+                className="flex-[0_0_200px] min-w-0 group"
               >
-                {group.map((cert) => (
-                  <div
-                    key={cert.name}
-                    className="group relative bg-card border border-border rounded-2xl p-6 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 text-center overflow-hidden"
-                  >
-                    {/* Glow on hover */}
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative bg-card border border-border rounded-2xl p-5 h-full hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 text-center overflow-hidden">
+                  {/* Glow */}
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                    <div className="relative z-10">
-                      {/* Badge */}
-                      <div className="w-20 h-20 mx-auto mb-4 relative">
-                        <div className="absolute inset-0 bg-primary/5 rounded-full scale-125 group-hover:bg-primary/10 transition-colors duration-300" />
-                        <img
-                          src={cert.badge}
-                          alt={cert.name}
-                          className="w-full h-full object-contain relative z-10 group-hover:scale-110 transition-transform duration-300 drop-shadow-md"
-                        />
-                      </div>
-
-                      {/* Count */}
-                      <div className="font-display text-3xl font-bold text-foreground mb-1">
-                        {cert.count}
-                      </div>
-
-                      {/* Name */}
-                      <p className="text-xs text-muted-foreground leading-snug font-medium">
-                        {cert.name}
-                      </p>
+                  <div className="relative z-10">
+                    {/* Badge */}
+                    <div className="w-16 h-16 mx-auto mb-3 relative">
+                      <div className="absolute inset-0 bg-primary/5 rounded-full scale-[1.3] group-hover:bg-primary/10 transition-colors duration-300" />
+                      <img
+                        src={cert.badge}
+                        alt={cert.name}
+                        className="w-full h-full object-contain relative z-10 group-hover:scale-110 transition-transform duration-300 drop-shadow-md"
+                      />
                     </div>
+
+                    {/* Count */}
+                    <div className="font-display text-2xl font-bold text-foreground mb-1">
+                      {cert.count}
+                    </div>
+
+                    {/* Name */}
+                    <p className="text-[11px] text-muted-foreground leading-snug font-medium">
+                      {cert.name}
+                    </p>
                   </div>
-                ))}
+                </div>
               </div>
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Dots */}
-        <div className="flex justify-center gap-2 mt-8">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => emblaApi?.scrollTo(i)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                selectedIndex === i
-                  ? "w-8 bg-primary"
-                  : "w-2 bg-primary/20 hover:bg-primary/40"
-              }`}
-            />
-          ))}
-        </div>
+      {/* Summary pills */}
+      <div className="flex flex-wrap justify-center gap-3 mt-10">
+        {certifications.slice(0, 6).map((cert) => (
+          <div
+            key={cert.name}
+            className="inline-flex items-center gap-2 bg-card border border-border rounded-full px-4 py-2 text-xs"
+          >
+            <img src={cert.badge} alt="" className="w-5 h-5 object-contain" />
+            <span className="text-muted-foreground font-medium">{cert.name}</span>
+            <span className="font-display font-bold text-foreground">{cert.count}</span>
+          </div>
+        ))}
       </div>
     </motion.div>
   );
