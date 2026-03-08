@@ -10,6 +10,7 @@ import servicesApps from "@/assets/services-apps.jpg";
 import servicesProduct from "@/assets/services-product.jpg";
 import servicesAnalytics from "@/assets/services-analytics.jpg";
 import servicesConsulting from "@/assets/services-consulting.jpg";
+import heroServices from "@/assets/hero-services.jpg";
 
 const services = [
   {
