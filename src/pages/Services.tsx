@@ -338,8 +338,9 @@ const ServicesPage = () => {
               viewport={{ once: true }}
               className="text-center text-sm text-muted-foreground mt-12 max-w-lg mx-auto"
             >
-            Not sure which model fits? <Link to="/contact" className="text-primary font-semibold hover:underline">Let's discuss</Link> — we'll recommend the best approach for your project.
-          </motion.p>
+              Not sure which model fits? <Link to="/contact" className="text-primary font-semibold hover:underline">Let's discuss</Link> — we'll recommend the best approach for your project.
+            </motion.p>
+          </div>
         </div>
       </section>
 
