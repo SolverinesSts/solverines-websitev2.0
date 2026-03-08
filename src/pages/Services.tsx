@@ -198,30 +198,33 @@ const ServicesPage = () => {
 
       {/* Engagement Models */}
       <section className="py-24 relative overflow-hidden">
-        {/* Background decoration */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-teal-muted/30" />
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-teal/5 rounded-full blur-[100px]" />
 
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider bg-primary-muted px-4 py-1.5 rounded-full mb-4">
-              How We Work
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mt-3">
-              Engagement <span className="gradient-text">Models</span>
-            </h2>
-            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
-              Flexible engagement models designed to match your project needs, timeline, and business goals.
-            </p>
-          </motion.div>
+        <div className="relative z-10">
+          {/* Header */}
+          <div className="container mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider bg-primary-muted px-4 py-1.5 rounded-full mb-4">
+                How We Work
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mt-3">
+                Engagement <span className="gradient-text">Models</span>
+              </h2>
+              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
+                Flexible engagement models designed to match your project needs, timeline, and business goals.
+              </p>
+            </motion.div>
+          </div>
 
-          <div className="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {/* Full-width stacked models */}
+          <div className="space-y-0">
             {[
               {
                 icon: Layers,
@@ -229,10 +232,10 @@ const ServicesPage = () => {
                 tagline: "Defined Scope. Predictable Outcomes.",
                 description: "Fixed-scope engagements with defined deliverables, timelines, and budgets — ideal for well-defined projects with clear requirements.",
                 features: ["Fixed scope & budget", "Defined milestones", "End-to-end delivery", "Risk-free engagement"],
-                gradient: "from-primary/10 to-primary/5",
                 iconBg: "bg-primary/15",
                 iconColor: "text-primary",
                 accentColor: "bg-primary",
+                stripBg: "bg-gradient-to-r from-primary/8 via-primary/4 to-transparent",
                 number: "01",
               },
               {
@@ -241,10 +244,10 @@ const ServicesPage = () => {
                 tagline: "Your Team. Our Talent.",
                 description: "A dedicated team of developers, architects, and QA professionals working exclusively on your project as an extension of your team.",
                 features: ["Full-time resources", "Seamless collaboration", "Scalable team size", "Knowledge retention"],
-                gradient: "from-teal/10 to-teal/5",
                 iconBg: "bg-teal/15",
                 iconColor: "text-teal",
                 accentColor: "bg-teal",
+                stripBg: "bg-gradient-to-r from-teal/8 via-teal/4 to-transparent",
                 number: "02",
               },
               {
@@ -253,10 +256,10 @@ const ServicesPage = () => {
                 tagline: "Agile Flexibility. Transparent Billing.",
                 description: "Pay for the actual time and resources used — perfect for evolving projects where requirements may change or expand over time.",
                 features: ["Flexible scope", "Transparent billing", "Agile adaptability", "Quick ramp-up"],
-                gradient: "from-amber/10 to-amber/5",
                 iconBg: "bg-amber/15",
                 iconColor: "text-amber",
                 accentColor: "bg-amber",
+                stripBg: "bg-gradient-to-r from-amber/8 via-amber/4 to-transparent",
                 number: "03",
               },
               {
@@ -265,81 +268,79 @@ const ServicesPage = () => {
                 tagline: "Always On. Always Optimizing.",
                 description: "Ongoing support, maintenance, and optimization of your applications and platforms, ensuring peak performance and continuous improvement.",
                 features: ["24/7 support", "Proactive monitoring", "Continuous optimization", "SLA-backed delivery"],
-                gradient: "from-primary-light/10 to-accent/5",
                 iconBg: "bg-accent/15",
                 iconColor: "text-accent",
                 accentColor: "bg-accent",
+                stripBg: "bg-gradient-to-r from-accent/8 via-accent/4 to-transparent",
                 number: "04",
               },
             ].map((model, i) => (
               <motion.div
                 key={model.title}
-                initial={{ opacity: 0, y: 30, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="group relative"
+                initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className={`group relative w-full border-b border-border/50 ${model.stripBg}`}
               >
-                {/* Card */}
-                <div className={`relative bg-gradient-to-br ${model.gradient} border border-border rounded-2xl p-8 h-full flex flex-col overflow-hidden hover:shadow-2xl hover:shadow-primary/8 hover:border-primary/25 transition-all duration-500`}>
-                  {/* Number watermark */}
-                  <span className="absolute top-4 right-6 text-7xl font-display font-bold text-foreground/[0.03] select-none group-hover:text-foreground/[0.06] transition-colors duration-500">
-                    {model.number}
-                  </span>
+                {/* Left accent bar */}
+                <div className={`absolute left-0 top-0 bottom-0 w-1 ${model.accentColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
 
-                  {/* Decorative corner glow */}
-                  <div className="absolute -top-12 -right-12 w-32 h-32 bg-primary/8 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="container mx-auto px-6">
+                  <div className="py-12 md:py-16 flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
+                    {/* Number + Icon */}
+                    <div className="flex items-center gap-6 md:w-48 shrink-0">
+                      <span className="text-5xl md:text-6xl font-display font-bold text-foreground/[0.06] select-none group-hover:text-foreground/[0.12] transition-colors duration-500">
+                        {model.number}
+                      </span>
+                      <motion.div
+                        whileHover={{ rotate: [0, -8, 8, 0] }}
+                        transition={{ duration: 0.5 }}
+                        className={`w-14 h-14 rounded-2xl ${model.iconBg} flex items-center justify-center shrink-0 shadow-sm`}
+                      >
+                        <model.icon className={`w-7 h-7 ${model.iconColor}`} />
+                      </motion.div>
+                    </div>
 
-                  {/* Icon + Title */}
-                  <div className="flex items-start gap-4 mb-4 relative">
-                    <motion.div
-                      whileHover={{ rotate: [0, -8, 8, 0] }}
-                      transition={{ duration: 0.5 }}
-                      className={`w-14 h-14 rounded-2xl ${model.iconBg} flex items-center justify-center shrink-0 shadow-sm`}
-                    >
-                      <model.icon className={`w-7 h-7 ${model.iconColor}`} />
-                    </motion.div>
-                    <div>
-                      <h3 className="font-display font-bold text-xl text-foreground group-hover:text-primary transition-colors">
+                    {/* Title + Description */}
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-display font-bold text-xl md:text-2xl text-foreground group-hover:text-primary transition-colors">
                         {model.title}
                       </h3>
-                      <p className="text-xs font-semibold text-muted-foreground mt-0.5 tracking-wide uppercase">
+                      <p className="text-xs font-semibold text-muted-foreground mt-1 tracking-wide uppercase">
                         {model.tagline}
                       </p>
+                      <p className="text-sm text-muted-foreground leading-relaxed mt-3 max-w-xl">
+                        {model.description}
+                      </p>
+                    </div>
+
+                    {/* Features */}
+                    <div className="md:w-72 shrink-0 grid grid-cols-2 gap-x-4 gap-y-2.5">
+                      {model.features.map((f) => (
+                        <div key={f} className="flex items-center gap-2">
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 ${model.iconColor}`} />
+                          <span className="text-sm text-foreground font-medium">{f}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-
-                  {/* Description */}
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">
-                    {model.description}
-                  </p>
-
-                  {/* Features */}
-                  <div className="bg-background/60 backdrop-blur-sm rounded-xl p-4 space-y-2.5 border border-border/50">
-                    {model.features.map((f) => (
-                      <div key={f} className="flex items-center gap-2.5">
-                        <CheckCircle2 className={`w-4 h-4 shrink-0 ${model.iconColor}`} />
-                        <span className="text-sm text-foreground font-medium">{f}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Bottom accent bar */}
-                  <div className={`absolute bottom-0 left-0 right-0 h-1 ${model.accentColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-b-2xl`} />
                 </div>
               </motion.div>
             ))}
           </div>
 
           {/* Bottom connector text */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center text-sm text-muted-foreground mt-10 max-w-lg mx-auto"
-          >
-            Not sure which model fits? <Link to="/contact" className="text-primary font-semibold hover:underline">Let's discuss</Link> — we'll recommend the best approach for your project.
-          </motion.p>
+          <div className="container mx-auto px-6">
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="text-center text-sm text-muted-foreground mt-12 max-w-lg mx-auto"
+            >
+              Not sure which model fits? <Link to="/contact" className="text-primary font-semibold hover:underline">Let's discuss</Link> — we'll recommend the best approach for your project.
+            </motion.p>
+          </div>
         </div>
       </section>
 
