@@ -10,6 +10,7 @@ import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
 import CareersPage from "./pages/Careers";
 import CaseStudiesPage from "./pages/CaseStudies";
+import IndustriesPage from "./pages/Industries";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/about" element={<AboutPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/industries" element={<IndustriesPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
