@@ -55,7 +55,7 @@ const Navbar = () => {
             className={`mx-auto transition-all duration-500 ${
               effectiveScrolled
                 ? "max-w-full shadow-xl shadow-primary/[0.04] border-b border-white/[0.08]"
-                : "max-w-[1360px] mx-4 lg:mx-auto rounded-2xl border shadow-2xl"
+                : "max-w-full rounded-none shadow-2xl"
             } ${
               effectiveScrolled
                 ? "bg-background/80 backdrop-blur-2xl"
