@@ -290,7 +290,8 @@ const AboutPage = () => {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              What We <span clgradienassNameassNameassName="gradient-text      </h2>
+              What We <span className="gradient-text">Stand For</span>
+            </h2>
             <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
               The principles that guide every solution we build and every partnership we nurture.
             </p>
