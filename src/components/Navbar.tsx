@@ -139,27 +139,26 @@ const Navbar = () => {
 
                 {/* Desktop CTA */}
                 <div className="hidden lg:flex items-center">
-                  <Link
-                    to="/contact"
-                    className={`group inline-flex items-center gap-2 text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-px ${
-                      isOverDarkHero
-                        ? "bg-transparent border border-transparent text-white hover:shadow-xl hover:shadow-white/20"
-                        : "bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25"
-                    }`}
-                    style={isOverDarkHero ? {
-                      borderImage: "linear-gradient(135deg, rgba(168,85,247,0.8), rgba(236,72,153,0.8), rgba(168,85,247,0.8)) 1",
-                      borderWidth: "1.5px",
-                      borderStyle: "solid",
-                      borderRadius: "0.75rem",
-                    } : undefined}
-                  >
-                    {isOverDarkHero ? (
-                      <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 bg-clip-text text-transparent">Contact Us</span>
-                    ) : (
-                      "Contact Us"
-                    )}
-                    <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 ${isOverDarkHero ? "text-purple-300" : ""}`} />
-                  </Link>
+                  {isOverDarkHero ? (
+                    <Link
+                      to="/contact"
+                      className="group relative inline-flex items-center gap-2 text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-px hover:shadow-xl hover:shadow-purple-500/20"
+                    >
+                      <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 p-[1.5px]">
+                        <span className="flex h-full w-full rounded-[10px] bg-white/[0.08] backdrop-blur-sm" />
+                      </span>
+                      <span className="relative bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 bg-clip-text text-transparent">Contact Us</span>
+                      <ArrowRight className="relative w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 text-purple-300" />
+                    </Link>
+                  ) : (
+                    <Link
+                      to="/contact"
+                      className="group inline-flex items-center gap-2 text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-px bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25"
+                    >
+                      Contact Us
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </Link>
+                  )}
                 </div>
 
                 {/* Mobile toggle */}
