@@ -97,7 +97,7 @@ const AgenticSolutionsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-4xl mx-auto mb-20"
+          className="text-center max-w-full mx-auto mb-20"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
