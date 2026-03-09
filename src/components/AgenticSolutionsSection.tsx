@@ -112,7 +112,7 @@ const AgenticSolutionsSection = () => {
             Agentic AI Solutions for the{" "}
             <span className="gradient-text">Modern Enterprise</span>
           </h2>
-          <p className="text-muted-foreground text-lg lg:text-xl leading-relaxed <p className="text-muted-foreground text-lg lg:text-xl leading-relaxed max-w-full mx-auto">">
+          <p className="text-muted-foreground text-lg lg:text-xl leading-relaxed max-w-full mx-auto">">
             Solverines is building the next generation of Agentic AI solutions
             that automate decision-making, accelerate software delivery, and
             enhance enterprise operations. Our AI agents seamlessly integrate
