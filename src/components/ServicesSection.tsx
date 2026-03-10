@@ -12,7 +12,7 @@ const services = [
     icon: Code2,
     title: "OutSystems Application Development",
     description: "Accelerate enterprise application development using the OutSystems low-code platform. Build scalable, secure, and high-performance web and mobile applications with faster time-to-market.",
-    image: servicesLowcode,
+    image: servicesOutsystems,
   },
   {
     icon: Cpu,
