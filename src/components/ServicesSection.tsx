@@ -10,38 +10,38 @@ import servicesConsulting from "@/assets/services-consulting.jpg";
 const services = [
   {
     icon: Code2,
-    title: "Low Code Development",
-    description: "Accelerate application development with low-code platforms for rapid deployment and scalability.",
+    title: "OutSystems Application Development",
+    description: "Accelerate enterprise application development using the OutSystems low-code platform. Build scalable, secure, and high-performance web and mobile applications with faster time-to-market.",
     image: servicesLowcode,
   },
   {
-    icon: Cloud,
-    title: "Cloud Services",
-    description: "Agile, scalable, and secure Cloud & DevOps services for today's fast-paced digital landscape.",
+    icon: Cpu,
+    title: "Agentic App Development",
+    description: "Design and develop intelligent agent-driven applications that automate workflows, enhance decision-making, and enable autonomous digital operations using modern AI and agentic frameworks.",
     image: servicesCloud,
   },
   {
     icon: AppWindow,
     title: "Application Services",
-    description: "Robust application services designed to deliver digital transformation at enterprise scale.",
+    description: "Robust application services designed to support, enhance, and modernize enterprise applications to ensure reliability, performance, and continuous digital transformation.",
     image: servicesApps,
   },
   {
-    icon: Cpu,
+    icon: Cloud,
     title: "Product Engineering",
-    description: "Innovate, develop, and deliver high-quality products to stay competitive in today's market.",
+    description: "Innovate, design, and build high-quality digital products with modern architecture, scalable platforms, and agile engineering practices to stay competitive in today's fast-evolving market.",
     image: servicesProduct,
   },
   {
     icon: BarChart3,
     title: "Data Analytics & AI",
-    description: "Harness data and automation to drive smarter decision-making and operational efficiency.",
+    description: "Leverage data, advanced analytics, and artificial intelligence to gain insights, automate processes, and drive smarter business decisions across the organization.",
     image: servicesAnalytics,
   },
   {
     icon: Users,
     title: "IT Consulting",
-    description: "Expert advice to leverage technology for business growth and digital transformation.",
+    description: "Strategic technology consulting to help organizations plan, adopt, and implement digital transformation initiatives with the right architecture, platforms, and governance.",
     image: servicesConsulting,
   },
 ];
