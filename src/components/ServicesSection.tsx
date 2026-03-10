@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users } from "lucide-react";
-import servicesOutsystems from "@/assets/services-outsystems.jpg";
-import servicesAgentic from "@/assets/services-agentic.jpg";
+import servicesLowcode from "@/assets/services-lowcode.jpg";
+import servicesCloud from "@/assets/services-cloud.jpg";
 import servicesApps from "@/assets/services-apps.jpg";
 import servicesProduct from "@/assets/services-product.jpg";
 import servicesAnalytics from "@/assets/services-analytics.jpg";
@@ -12,13 +12,13 @@ const services = [
     icon: Code2,
     title: "OutSystems Application Development",
     description: "Accelerate enterprise application development using the OutSystems low-code platform. Build scalable, secure, and high-performance web and mobile applications with faster time-to-market.",
-    image: servicesOutsystems,
+    image: servicesLowcode,
   },
   {
     icon: Cpu,
     title: "Agentic App Development",
     description: "Design and develop intelligent agent-driven applications that automate workflows, enhance decision-making, and enable autonomous digital operations using modern AI and agentic frameworks.",
-    image: servicesAgentic,
+    image: servicesCloud,
   },
   {
     icon: AppWindow,
