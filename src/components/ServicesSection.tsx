@@ -18,7 +18,7 @@ const services = [
     icon: Cpu,
     title: "Agentic App Development",
     description: "Design and develop intelligent agent-driven applications that automate workflows, enhance decision-making, and enable autonomous digital operations using modern AI and agentic frameworks.",
-    image: servicesCloud,
+    image: servicesAgentic,
   },
   {
     icon: AppWindow,
