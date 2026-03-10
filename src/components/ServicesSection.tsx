@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users } from "lucide-react";
-import servicesLowcode from "@/assets/services-lowcode.jpg";
-import servicesCloud from "@/assets/services-cloud.jpg";
+import servicesOutsystems from "@/assets/services-outsystems.jpg";
+import servicesAgentic from "@/assets/services-agentic.jpg";
 import servicesApps from "@/assets/services-apps.jpg";
 import servicesProduct from "@/assets/services-product.jpg";
 import servicesAnalytics from "@/assets/services-analytics.jpg";
