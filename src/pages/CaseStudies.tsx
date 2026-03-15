@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Filter, Building2, Truck, Shield, Factory } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -328,6 +329,7 @@ const CaseStudyCard = ({ study, index }: { study: CaseStudy; index: number }) =>
 };
 
 const CaseStudiesPage = () => {
+  usePageTitle("Case Studies");
   const [activeFilter, setActiveFilter] = useState<Industry>("All");
 
   const filtered =

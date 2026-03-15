@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Code2, Cloud, AppWindow, Cpu, BarChart3, Users, ArrowRight, UserCheck, Clock, Layers, Handshake, CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
@@ -149,6 +150,7 @@ const engagementModels = [
 ];
 
 const ServicesPage = () => {
+  usePageTitle("Services");
   const [activeModel, setActiveModel] = useState(0);
   return (
     <div className="min-h-screen bg-background">

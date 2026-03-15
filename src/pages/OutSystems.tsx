@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Zap, Layers, Shield, Link2,
@@ -47,6 +48,7 @@ const useCases = [
 ];
 
 const OutSystemsPage = () => {
+  usePageTitle("OutSystems");
   return (
     <div className="min-h-screen bg-background">
       <Navbar />

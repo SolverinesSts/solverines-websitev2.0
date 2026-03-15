@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { motion } from "framer-motion";
 import heroImg from "@/assets/hero-industries.jpg";
 import { Link } from "react-router-dom";
@@ -157,6 +158,7 @@ const whyChooseUs = [
 ];
 
 const IndustriesPage = () => {
+  usePageTitle("Industries");
   const [activeIndustry, setActiveIndustry] = useState(industries[0].id);
   const active = industries.find((i) => i.id === activeIndustry)!;
 

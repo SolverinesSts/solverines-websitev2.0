@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { Link } from "react-router-dom";
 import {
   Target,
@@ -57,6 +58,7 @@ const leadership = [
 ];
 
 const AboutPage = () => {
+  usePageTitle("About");
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
