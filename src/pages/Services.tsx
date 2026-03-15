@@ -150,6 +150,7 @@ const engagementModels = [
 ];
 
 const ServicesPage = () => {
+  usePageTitle("Services");
   const [activeModel, setActiveModel] = useState(0);
   return (
     <div className="min-h-screen bg-background">

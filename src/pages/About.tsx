@@ -58,6 +58,7 @@ const leadership = [
 ];
 
 const AboutPage = () => {
+  usePageTitle("About");
   return (
     <div className="min-h-screen bg-background">
       <Navbar />

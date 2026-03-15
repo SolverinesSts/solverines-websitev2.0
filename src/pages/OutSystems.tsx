@@ -48,6 +48,7 @@ const useCases = [
 ];
 
 const OutSystemsPage = () => {
+  usePageTitle("OutSystems");
   return (
     <div className="min-h-screen bg-background">
       <Navbar />

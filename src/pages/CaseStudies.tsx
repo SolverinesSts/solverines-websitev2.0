@@ -329,6 +329,7 @@ const CaseStudyCard = ({ study, index }: { study: CaseStudy; index: number }) =>
 };
 
 const CaseStudiesPage = () => {
+  usePageTitle("Case Studies");
   const [activeFilter, setActiveFilter] = useState<Industry>("All");
 
   const filtered =

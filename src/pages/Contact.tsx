@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import contactHero from "@/assets/hero-contact.jpg";
 
 const ContactPage = () => {
+  usePageTitle("Contact Us");
   const [submitted, setSubmitted] = useState(false);
 
   return (

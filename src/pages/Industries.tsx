@@ -158,6 +158,7 @@ const whyChooseUs = [
 ];
 
 const IndustriesPage = () => {
+  usePageTitle("Industries");
   const [activeIndustry, setActiveIndustry] = useState(industries[0].id);
   const active = industries.find((i) => i.id === activeIndustry)!;
 

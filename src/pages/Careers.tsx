@@ -89,6 +89,7 @@ const stats = [
 ];
 
 const CareersPage = () => {
+  usePageTitle("Careers");
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     fullName: "",
