@@ -45,7 +45,7 @@ const coreValues = [
 ];
 
 const expertise = [
-  { icon: Code2, label: "OutSystems Low-Code", count: "187+ Certifications" },
+  { icon: Code2, label: "OutSystems Low-Code", count: "200+ Certifications" },
   { icon: Brain, label: "Agentic AI", count: "AI-Powered Automation" },
   { icon: Cloud, label: "Cloud & DevOps", count: "Multi-Cloud Expertise" },
   { icon: Globe, label: "Digital Transformation", count: "End-to-End Consulting" },
