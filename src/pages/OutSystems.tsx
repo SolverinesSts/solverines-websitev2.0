@@ -366,7 +366,7 @@ const OutSystemsPage = () => {
                       <div className="text-xs text-primary-foreground/60 mt-1">Projects</div>
                     </div>
                     <div className="text-center">
-                      <div className="font-display text-2xl font-bold text-primary-foreground">187</div>
+                      <div className="font-display text-2xl font-bold text-primary-foreground">200</div>
                       <div className="text-xs text-primary-foreground/60 mt-1">Certifications</div>
                     </div>
                   </div>
