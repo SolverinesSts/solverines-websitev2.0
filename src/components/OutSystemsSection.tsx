@@ -66,7 +66,7 @@ const certifications = [
   { name: "Tech Lead", count: 8, badge: "/badges/tech-lead.svg" },
   { name: "Architecture Specialist (ODC)", count: 6, badge: "/badges/architecture-odc.svg" },
   { name: "Expert Developer (ODC)", count: 5, badge: "/badges/expert-dev-odc.svg" },
-  { name: "Agentic AI Specialist", count: 4, badge: "/badges/agentic-ai.svg" },
+  { name: "Agentic AI Specialist", count: 17, badge: "/badges/agentic-ai.svg" },
   { name: "DevOps", count: 2, badge: "/badges/devops.svg" },
   { name: "Traditional Web Developer", count: 2, badge: "/badges/traditional-web.svg" },
   { name: "Platform Ops", count: 1, badge: "/badges/platform-ops.svg" },
