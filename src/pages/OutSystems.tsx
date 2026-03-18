@@ -113,7 +113,7 @@ const OutSystemsPage = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.55 }}
-                className="flex flex-wrap gap-4"
+                className="flex flex-wrap items-center gap-4"
               >
                 <Link
                   to="/contact"
@@ -131,6 +131,19 @@ const OutSystemsPage = () => {
                   View Partner Profile
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.65 }}
+                className="mt-8"
+              >
+                <img
+                  src={silverPartnerBadge}
+                  alt="OutSystems Silver Partner"
+                  className="h-16 object-contain brightness-0 invert opacity-90"
+                />
               </motion.div>
             </div>
           </div>
