@@ -112,7 +112,7 @@ const Navbar = () => {
                     const indicator = active ? (
                       <motion.div
                         layoutId="nav-active"
-                        className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-[2px] rounded-full ${
+                        className={`absolute bottom-0.5 inset-x-0 mx-auto w-5 h-[2px] rounded-full ${
                           isOverDarkHero ? "bg-white" : "bg-primary"
                         }`}
                         transition={{ type: "spring", stiffness: 500, damping: 35 }}
