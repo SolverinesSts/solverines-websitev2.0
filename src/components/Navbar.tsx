@@ -83,7 +83,7 @@ const Navbar = () => {
               }`} />
             </div>
 
-            <div className="relative px-5 lg:px-8">
+            <div className="relative px-5 lg:px-8 max-w-[1360px] mx-auto">
               <div className="flex items-center justify-between h-16">
                 {/* Logo */}
                 <Link to="/" className="flex items-center group shrink-0">
