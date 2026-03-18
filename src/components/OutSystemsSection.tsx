@@ -303,7 +303,7 @@ const OutSystemsSection = () => {
                   Certified Team
                 </div>
                 <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground">
-                  <span className="gradient-text">187</span> Certifications
+                  <span className="gradient-text">200</span> Certifications
                 </h3>
                 <p className="text-muted-foreground text-sm mt-1">
                   across 16 specializations on the OutSystems platform
