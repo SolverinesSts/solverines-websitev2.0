@@ -10,6 +10,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import OutSystemsSection from "@/components/OutSystemsSection";
 import outsystemsHero from "@/assets/hero-outsystems.jpg";
+import silverPartnerBadge from "@/assets/outsystems-silver-partner.png";
 
 const whyChoose = [
   { icon: Zap, title: "Rapid Development", description: "Reduce development time by up to 50% using an intuitive drag-and-drop interface and pre-built templates.", accent: "from-primary to-accent" },

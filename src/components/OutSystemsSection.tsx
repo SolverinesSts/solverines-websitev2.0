@@ -17,6 +17,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import outsystemsHero from "@/assets/outsystems-hero.jpg";
+import silverPartnerBadge from "@/assets/outsystems-silver-partner.png";
 import { Link } from "react-router-dom";
 
 const features = [
