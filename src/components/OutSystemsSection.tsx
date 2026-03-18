@@ -17,6 +17,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import outsystemsHero from "@/assets/outsystems-hero.jpg";
+import silverPartnerBadge from "@/assets/outsystems-silver-partner.png";
 import { Link } from "react-router-dom";
 
 const features = [
@@ -183,6 +184,11 @@ const OutSystemsSection = () => {
 
             {/* Partner badges inline */}
             <div className="flex flex-wrap items-center gap-4 mt-8">
+              <img
+                src={silverPartnerBadge}
+                alt="OutSystems Silver Partner"
+                className="h-16 object-contain"
+              />
               <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-2.5">
                 <Calendar className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-foreground">Since 2020</span>
@@ -191,10 +197,6 @@ const OutSystemsSection = () => {
                 <Star className="w-4 h-4 text-amber-500" />
                 <span className="text-sm font-medium text-foreground">4.7 / 5</span>
                 <span className="text-xs text-muted-foreground">(30 Reviews)</span>
-              </div>
-              <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-2.5">
-                <Shield className="w-4 h-4 text-primary" />
-                <span className="text-sm font-medium text-foreground">Silver Partner</span>
               </div>
               <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-4 py-2.5">
                 <MapPin className="w-4 h-4 text-primary" />
