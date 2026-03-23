@@ -86,13 +86,13 @@ const Navbar = () => {
             <div className="relative px-5 lg:px-8 max-w-[1360px] mx-auto">
               <div className="flex items-center justify-between h-16">
                 {/* Logo */}
-                <Link to="/" className="flex items-center group shrink-0">
+                <a href="https://www.solverines.com" className="flex items-center group shrink-0">
                   <img
                     src={isOverDarkHero ? solverineLogoWhite : solverineLogo}
                     alt="Solverines"
                     className="h-8 transition-all duration-300 group-hover:scale-105"
                   />
-                </Link>
+                </a>
 
                 {/* Desktop nav links */}
                 <div className="hidden lg:flex items-center gap-0.5">
