@@ -7,7 +7,9 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-10">
           <div>
-            <img src={solverineLogo} alt="Solverines" className="h-8 mb-4" />
+            <a href="https://www.solverines.com">
+              <img src={solverineLogo} alt="Solverines" className="h-8 mb-4" />
+            </a>
             <p className="text-muted-foreground text-sm leading-relaxed">
               Strategic OutSystems Partner with a decade of low-code expertise, driving digital transformation worldwide.
             </p>
