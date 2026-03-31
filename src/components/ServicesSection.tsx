@@ -58,8 +58,8 @@ const ServicesSection = () => {
         >
           <span className="text-sm font-semibold text-primary uppercase tracking-widest">What We Do</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-3 text-foreground">
-            We Combine Logic, Creativity &{" "}
-            <span className="gradient-text">Curiosity</span>
+            We Combine 
+            <span className="gradient-text"> Logic, Creativity &{" "} Curiosity</span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-full mt-4 leading-relaxed">
             From consulting to implementation and support, our comprehensive suite of services ensures a seamless journey from concept to deployment and beyond.
